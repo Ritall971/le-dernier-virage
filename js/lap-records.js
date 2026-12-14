@@ -1,5 +1,6 @@
 // Records absolus du tour (toutes séances confondues) sur la configuration actuelle de chaque circuit.
-// Arrêtés à la fin de la saison 2025.
+// Vérifiés à la fin de la saison 2026 : les voitures 2026, plus lentes (pole à Monza en 1:21.786, à Monaco en 1:12.051),
+// n'ont battu aucun record, sauf sur le nouveau circuit du Madring. Sources : résultats officiels formula1.com et FIA.
 export const LAP_RECORDS = {
   albert_park: { time: '1:15.096', driver: 'Lando Norris', team: 'McLaren', year: 2025, session: 'Qualifications' },
   shanghai: { time: '1:30.641', driver: 'Oscar Piastri', team: 'McLaren', year: 2025, session: 'Qualifications' },
@@ -10,6 +11,7 @@ export const LAP_RECORDS = {
   villeneuve: { time: '1:10.240', driver: 'Sebastian Vettel', team: 'Ferrari', year: 2019, session: 'Qualifications' },
   monaco: { time: '1:09.954', driver: 'Lando Norris', team: 'McLaren', year: 2025, session: 'Qualifications' },
   catalunya: { time: '1:11.546', driver: 'Oscar Piastri', team: 'McLaren', year: 2025, session: 'Qualifications' },
+  madring: { time: '1:31.824', driver: 'Lando Norris', team: 'McLaren', year: 2026, session: 'Qualifications' },
   red_bull_ring: { time: '1:02.939', driver: 'Valtteri Bottas', team: 'Mercedes', year: 2020, session: 'Qualifications' },
   silverstone: { time: '1:24.303', driver: 'Lewis Hamilton', team: 'Mercedes', year: 2020, session: 'Qualifications' },
   spa: { time: '1:41.252', driver: 'Lewis Hamilton', team: 'Mercedes', year: 2020, session: 'Qualifications' },
@@ -19,7 +21,7 @@ export const LAP_RECORDS = {
   baku: { time: '1:40.203', driver: 'Charles Leclerc', team: 'Ferrari', year: 2023, session: 'Qualifications' },
   marina_bay: { time: '1:29.158', driver: 'George Russell', team: 'Mercedes', year: 2025, session: 'Qualifications' },
   americas: { time: '1:32.029', driver: 'Valtteri Bottas', team: 'Mercedes', year: 2019, session: 'Qualifications' },
-  rodriguez: { time: '1:14.758', driver: 'Daniel Ricciardo', team: 'Red Bull', year: 2018, session: 'Qualifications' },
+  rodriguez: { time: '1:14.759', driver: 'Daniel Ricciardo', team: 'Red Bull', year: 2018, session: 'Qualifications' },
   interlagos: { time: '1:07.281', driver: 'Lewis Hamilton', team: 'Mercedes', year: 2018, session: 'Qualifications' },
   vegas: { time: '1:32.312', driver: 'George Russell', team: 'Mercedes', year: 2024, session: 'Qualifications' },
   losail: { time: '1:19.387', driver: 'Oscar Piastri', team: 'McLaren', year: 2025, session: 'Qualifications' },

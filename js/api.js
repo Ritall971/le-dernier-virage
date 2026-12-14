@@ -328,21 +328,67 @@ export function hiRes(url) {
     .replace(/([,/])h_\d+/, '$1h_960');
 }
 
-// Photos et couleurs officielles des pilotes, par numéro de course. Facultatif : en cas d'échec on s'en passe.
-let photosPromise = null;
-export function driverPhotos() {
+// Portraits officiels des pilotes (OpenF1), rangés par identifiant de pilote Jolpica. Facultatif : en cas d'échec on s'en passe.
+// Pas par numéro : Jolpica donne à chaque pilote son numéro actuel pour toutes les saisons, et un numéro peut changer
+// de pilote d'une année à l'autre (le n°1 de Verstappen en 2023 est celui de Norris en 2026).
+const normName = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+const photosBySeason = new Map();
+
+export function driverPhotos(s = season) {
   if (demoMode) return Promise.resolve({});
-  const cached = cacheGet('o:photos2');
+  const key = `o:photos3:${s}`;
+  const cached = cacheGet(key);
   if (cached) return Promise.resolve(cached);
-  photosPromise ??= openf1('drivers?session_key=latest')
-    .then((list) => {
-      const map = {};
-      for (const d of list) {
-        map[d.driver_number] = { photo: hiRes(d.headshot_url), photoSmall: d.headshot_url, colour: d.team_colour, acronym: d.name_acronym };
-      }
-      cacheSet('o:photos2', map);
-      return map;
-    })
-    .catch(() => ({}));
-  return photosPromise;
+  if (!photosBySeason.has(s)) {
+    photosBySeason.set(s, buildPhotos(s)
+      .then((map) => { cacheSet(key, map); return map; })
+      .catch(() => { photosBySeason.delete(s); return {}; }));
+  }
+  return photosBySeason.get(s);
+}
+
+// Pilotes d'une saison vus par OpenF1 (qui commence en 2023) : ceux de la dernière course de l'année,
+// ou de la dernière séance pour la saison en cours.
+async function openf1Drivers(year) {
+  if (year === SEASONS[0]) return openf1('drivers?session_key=latest');
+  if (Number(year) < 2023) return [];
+  const races = await openf1(`sessions?year=${year}&session_name=Race`);
+  const last = races.at(-1);
+  return last ? openf1(`drivers?session_key=${last.session_key}`) : [];
+}
+
+// Index des portraits par nom complet, et par nom de famille quand il n'y a pas d'homonyme.
+function photoIndex(list) {
+  const full = new Map();
+  const last = new Map();
+  const twice = new Set();
+  for (const d of list || []) {
+    if (!d.headshot_url) continue;
+    full.set(normName(`${d.first_name}${d.last_name}`), d);
+    const l = normName(d.last_name);
+    if (last.has(l)) twice.add(l);
+    last.set(l, d);
+  }
+  for (const l of twice) last.delete(l);
+  return { full, last };
+}
+
+async function buildPhotos(s) {
+  // Portrait de la saison demandée d'abord (bonne combinaison d'écurie), sinon le plus récent.
+  const [list, ofSeason, ofLatest] = await Promise.all([
+    drivers(s),
+    openf1Drivers(s).catch(() => []),
+    s === SEASONS[0] ? [] : openf1Drivers(SEASONS[0]).catch(() => []),
+  ]);
+  const indexes = [photoIndex(ofSeason), photoIndex(ofLatest)];
+  const map = {};
+  for (const drv of list) {
+    for (const { full, last } of indexes) {
+      const d = full.get(normName(`${drv.givenName}${drv.familyName}`)) || last.get(normName(drv.familyName));
+      if (!d) continue;
+      map[drv.driverId] = { photo: hiRes(d.headshot_url), photoSmall: d.headshot_url, colour: d.team_colour, acronym: d.name_acronym };
+      break;
+    }
+  }
+  return map;
 }

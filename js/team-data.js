@@ -1,4 +1,5 @@
-// Fiches techniques et livrées des écuries. Données saisies à la main : à vérifier et compléter si besoin.
+// Fiches techniques et livrées des écuries, saisies à la main et vérifiées le 14/12/2026
+// (règlement technique FIA 2026, sites des écuries, formula1.com).
 // Les livrées s'affichent avec une vraie photo Wikimedia Commons quand il en existe une, sinon en illustration (couleurs principale, secondaire, accent).
 
 // Règlement technique 2026, commun à toutes les voitures.
@@ -119,9 +120,9 @@ export const TEAM_DATA = {
     ],
   },
   cadillac: {
-    base: 'Fishers, États-Unis', engine: 'Ferrari', car: 'Cadillac 2026',
+    base: 'Fishers, États-Unis', engine: 'Ferrari', car: 'MAC-26',
     liveries: [
-      L(2026, 'Cadillac 2026', '#141414', '#f2f2f2', '#d9b45a', 'Première saison', 'Cadillac Formula One Team 2026 car'),
+      L(2026, 'MAC-26', '#141414', '#f2f2f2', '#d9b45a', 'Première saison', 'Cadillac Formula One Team 2026 car'),
     ],
   },
 };

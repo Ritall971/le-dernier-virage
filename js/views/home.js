@@ -3,7 +3,7 @@
 // Dessous, en deux colonnes : le classement des pilotes à gauche ; prochaine course, dernière course
 // et constructeurs à droite. Les actualités ferment la page.
 import * as api from '../api.js';
-import { esc, countdown, fmtLong, fmtTime, raceName, country } from '../fmt.js';
+import { esc, countdown, fmtLong, fmtTime, fmtRange, toDate, raceName, country } from '../fmt.js';
 import { teamColor } from '../teams.js';
 import { currentSession, nextRace, nextSession, sessionsOf } from '../season.js';
 import { kerb, driverCard, driverRow, teamRow, sectionHead, empty, photoImg } from '../ui.js';
@@ -19,14 +19,15 @@ export async function render() {
   liveMode = Boolean(currentSession(races));
   if (liveMode) return live.render();
 
-  const [ds, cs, last, photos, news] = await Promise.all([
+  const [ds, cs, last, photos, news, nextSeason] = await Promise.all([
     api.driverStandings(), api.constructorStandings(), api.lastRace().catch(() => null), api.driverPhotos(),
     api.isLatest() ? api.siteFile('news.json') : null,
+    api.isLatest() && !nextRace(races) ? api.siteFile('next-season.json') : null,
   ]);
   const season = api.getSeason();
   const next = nextRace(races);
   const rows = ds.rows;
-  const photo = (d) => photos[d.permanentNumber];
+  const photo = (d) => photos[d.driverId];
   const latestNews = (news?.items || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
   // Saison finie : plus de course à venir et toutes les manches courues.
   const over = !next && rows.length > 0 && ds.round >= races.length;
@@ -45,7 +46,7 @@ export async function render() {
       </section>
 
       <aside class="une-side" aria-label="Courses et constructeurs">
-        ${next ? nextRaceBlock(next) : api.isLatest() && over ? offseasonBlock(Number(season) + 1) : ''}
+        ${next ? nextRaceBlock(next) : api.isLatest() && over ? offseasonBlock(String(Number(season) + 1), nextSeason) : ''}
         ${last ? lastRaceBlock(last, photo) : ''}
         <section class="section">
           ${sectionHead('Constructeurs', '#/classements/ecuries', 'Classement')}
@@ -122,14 +123,34 @@ function nextRaceBlock(race) {
   </section>`;
 }
 
-// Intersaison : la prochaine course est la première de la saison suivante, pas encore publiée.
-function offseasonBlock(year) {
-  return `<section class="section">
+// Intersaison : la prochaine course est la première de la saison suivante. Ses dates viennent du calendrier
+// officiel (data/next-season.json) tant que Jolpica ne l'a pas encore.
+function offseasonBlock(year, info) {
+  const race = info?.year === year ? info.race : null;
+  if (!race) {
+    return `<section class="section">
     ${sectionHead('Prochaine course', '#/calendrier', 'Calendrier')}
     <div class="card next-card" style="--c:#ff2a3c">
       <div class="card__pos">Intersaison</div>
       <div class="card__name">Manche 1<small>Saison ${esc(year)}</small></div>
-      <p class="next-card__note">Le calendrier ${esc(year)} n'est pas encore disponible. Le compte à rebours apparaîtra ici dès sa publication.</p>
+      <p class="next-card__note">Le calendrier ${esc(year)} n'est pas encore disponible.</p>
+    </div>
+  </section>`;
+  }
+  const start = toDate(race.start);
+  const end = toDate(race.end);
+  const days = Math.max(0, Math.ceil((start - Date.now()) / 86_400_000));
+  const test = info.testing;
+  return `<section class="section">
+    ${sectionHead('Prochaine course', info.source, 'Calendrier ' + year)}
+    <div class="card next-card" style="--c:#ff2a3c">
+      <div class="card__pos">Manche 1 · Saison ${esc(year)}</div>
+      <div class="card__name">${esc(race.name)}<small>${esc(fmtRange(start, end))} ${esc(year)}${race.sprint ? ' · avec sprint' : ''}</small></div>
+      <div class="next-card__count">
+        <small>Début du week-end dans</small>
+        <div class="countdown">${days} jour${days > 1 ? 's' : ''}</div>
+      </div>
+      ${test ? `<p class="next-card__note">Essais de pré-saison : ${esc(fmtRange(toDate(test.start), toDate(test.end)))} ${esc(year)}, ${esc(test.place)}.</p>` : ''}
     </div>
   </section>`;
 }

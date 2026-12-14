@@ -85,10 +85,10 @@ function trackBlock(id) {
       <div class="track-facts">
         ${t.len ? `<div class="stat"><b>${(t.len / 1000).toFixed(3).replace('.', ',')}</b><span>km par tour</span></div>` : ''}
         ${t.opened ? `<div class="stat"><b>${t.opened}</b><span>Ouverture</span></div>` : ''}
-        ${t.firstgp ? `<div class="stat"><b>${t.firstgp}</b><span>Premier Grand Prix</span></div>` : ''}
+        ${t.firstgp ? `<div class="stat"><b>${t.firstgp}</b><span>Premier GP de F1</span></div>` : ''}
         ${recordStat(id)}
       </div>
     </div>
-    <p class="note">Tracé dessiné à partir des coordonnées GPS du circuit. Le damier marque la ligne de départ.${LAP_RECORDS[id] ? ' Record arrêté à la fin de la saison 2025.' : ''}</p>
+    <p class="note">Tracé dessiné à partir des coordonnées GPS du circuit. Le damier marque la ligne de départ.${LAP_RECORDS[id] ? ' Record vérifié à la fin de la saison 2026.' : ''}</p>
   </div>`;
 }

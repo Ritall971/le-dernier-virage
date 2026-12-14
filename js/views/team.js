@@ -56,7 +56,7 @@ export async function render(id) {
 
     <section class="section">
       ${sectionHead('Pilotes')}
-      <div class="grid">${drivers.map((s) => driverCard({ driver: s.Driver, team, pos: s.position, stat: s.points, photo: photos[s.Driver.permanentNumber] })).join('') || empty('Pas encore de pilote classé.')}</div>
+      <div class="grid">${drivers.map((s) => driverCard({ driver: s.Driver, team, pos: s.position, stat: s.points, photo: photos[s.Driver.driverId] })).join('') || empty('Pas encore de pilote classé.')}</div>
     </section>
 
     ${races.length ? `<section class="section">

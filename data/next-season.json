@@ -1,0 +1,7 @@
+{
+  "_info": "Début de la saison suivante, affiché sur l'accueil pendant l'intersaison tant que le calendrier n'est pas dans Jolpica. Vérifié le 14/12/2026 sur le calendrier officiel.",
+  "year": "2027",
+  "source": "https://www.formula1.com/en/racing/2027",
+  "race": { "name": "Grand Prix de Bahreïn", "place": "Sakhir, Bahreïn", "start": "2027-03-12", "end": "2027-03-14", "sprint": true },
+  "testing": { "place": "Bahreïn", "start": "2027-02-24", "end": "2027-02-27" }
+}

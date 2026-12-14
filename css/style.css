@@ -150,6 +150,12 @@ main { flex: 1; outline: none; }
 .site-footer { border-top: 1px solid var(--line); background: #0a0a0be6; margin-top: 56px; }
 .site-footer__inner { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding-block: 22px; color: var(--faint); font-size: 13px; }
 .site-footer p { margin: 0; }
+.sources { flex-basis: 100%; }
+.sources summary { cursor: pointer; color: var(--dim); font-weight: 600; width: fit-content; }
+.sources summary:hover { color: var(--ink); }
+.sources ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.45; }
+.sources p { margin-top: 10px; }
+.site-footer a { color: var(--dim); }
 
 /* ---------- Héros ---------- */
 .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #0a0a0b00, #0a0a0bcc); }
@@ -215,12 +221,19 @@ a.card:hover { transform: translateY(-3px); }
 
 /* ---------- Lignes de classement ---------- */
 .rows { display: grid; gap: 6px; }
+/* La ligne reste droite et tient exactement dans sa colonne ; seule la barre de couleur est inclinée.
+   Le numéro commence à 18 px du bord, comme le texte des cartes au-dessus. */
 .row {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; gap: 14px; align-items: center;
-  padding: 10px 16px; background: var(--surface); border-left: 4px solid var(--c, #444);
-  transform: skewX(-8deg); text-decoration: none;
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 12px; align-items: center;
+  padding: 10px 16px 10px 18px; background: var(--surface); text-decoration: none;
 }
-.row > * { transform: skewX(8deg); min-width: 0; }
+.row::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: var(--c, #444); transform: skewX(-8deg); transform-origin: bottom left;
+  transition: width .2s;
+}
+.row > * { min-width: 0; }
 a.row:hover { background: color-mix(in srgb, var(--c, #444) 18%, #0f0f10); }
 .row__pos { font: italic 800 20px var(--display); color: var(--dim); font-variant-numeric: tabular-nums; }
 .row__name { font: 700 20px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -328,7 +341,7 @@ table.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 .rc-list { display: grid; gap: 6px; max-height: 520px; overflow-y: auto; }
 .rc { background: var(--surface); padding: 10px 12px; font-size: 14px; display: grid; gap: 2px; }
 .rc time { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
-.tower .row { grid-template-columns: 40px minmax(0, 1fr) auto auto; }
+.tower .row { grid-template-columns: 30px minmax(0, 1fr) auto auto; }
 .photo-mini { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #222; }
 
 .empty { color: var(--dim); background: var(--surface); padding: 18px; }
@@ -413,7 +426,7 @@ table.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabul
 }
 @media (max-width: 720px) {
   .site-header .logo { font-size: 22px; }
-  .row { grid-template-columns: 32px minmax(0, 1fr) auto; padding: 10px 12px; gap: 10px; }
+  .row { grid-template-columns: 28px minmax(0, 1fr) auto; padding: 10px 12px 10px 16px; gap: 10px; }
   .row__extra { display: none; }
   .row__name span { display: none; }
   .race { grid-template-columns: 44px minmax(0, 1fr); }
@@ -638,7 +651,7 @@ a.card:hover .card__img img { transform: scale(1.04); }
 .podium--compact .card__photo { height: 80%; max-width: 50%; object-fit: contain; object-position: bottom right; }
 .une-side .card__pos { text-transform: uppercase; }
 .podium--compact .card__stat { font-size: 26px; }
-.rows--compact .row { padding-block: 8px; grid-template-columns: 32px minmax(0, 1fr) auto auto; gap: 10px; }
+.rows--compact .row { padding-block: 8px; grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 10px; }
 .rows--compact .row__name { font-size: 18px; }
 .rows--compact .row__name span { font-size: 14px; margin-left: 8px; }
 .rows--compact .row__extra { font-size: 13px; }
@@ -703,5 +716,4 @@ html.motion .podium--compact .card.rv.in:not(.done) .card__photo, html.motion .w
 }
 .podium--compact a.card:hover .card__photo, a.win-card:hover .card__photo { transform: scale(1.04); transition-delay: 0s; }
 /* La barre de couleur des lignes s'épaissit au survol. */
-.une-grid a.row { transition: background-color .2s, box-shadow .2s; }
-.une-grid a.row:hover { box-shadow: inset 3px 0 0 var(--c, #444); }
+a.row:hover::before { width: 7px; }
