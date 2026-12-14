@@ -5,6 +5,7 @@ import { teamColor } from '../teams.js';
 import { currentSession, nextRace, nextSession, sessionsOf } from '../season.js';
 import { kerb, driverCard, driverRow, teamRow, sectionHead, empty } from '../ui.js';
 import * as live from './live.js';
+import { newsCard } from './news.js';
 
 let liveMode = false;
 
@@ -13,8 +14,9 @@ export async function render() {
   liveMode = Boolean(currentSession(races));
   if (liveMode) return live.render();
 
-  const [ds, cs, last, photos] = await Promise.all([
+  const [ds, cs, last, photos, news] = await Promise.all([
     api.driverStandings(), api.constructorStandings(), api.lastRace().catch(() => null), api.driverPhotos(),
+    api.isLatest() ? api.siteFile('news.json') : null,
   ]);
   const next = nextRace(races);
   const ns = next ? nextSession(next) : null;
@@ -30,7 +32,10 @@ export async function render() {
     headline = diff > 0
       ? `<em>${esc(leader.Driver.familyName)}</em> mène de ${diff} point${diff > 1 ? 's' : ''}`
       : `<em>${esc(leader.Driver.familyName)}</em> et ${esc(second.Driver.familyName)} à égalité`;
+    // Saison terminée : le leader est champion.
+    if (!next && ds.round >= races.length) headline = `<em>${esc(leader.Driver.familyName)}</em> champion du monde ${esc(api.getSeason())}`;
   }
+  const latestNews = (news?.items || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 
   const photo = (d) => photos[d.permanentNumber];
 
@@ -62,6 +67,11 @@ export async function render() {
       ${last ? lastRaceBlock(last) : ''}
       ${next ? nextRaceBlock(next) : ''}
     </div>
+
+    ${latestNews.length ? `<section class="section">
+      ${sectionHead('Actualités', '#/actualites', 'Toutes les actualités')}
+      <div class="news-list news-list--row">${latestNews.map(newsCard).join('')}</div>
+    </section>` : ''}
 
     <section class="section">
       ${sectionHead('Constructeurs', '#/classements/ecuries', 'Classement complet')}

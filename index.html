@@ -24,7 +24,9 @@
       <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
         <a href="#/direct" data-nav="direct"><i class="live-dot" id="nav-live-dot" hidden></i>Direct</a>
+        <a href="#/actualites" data-nav="actualites">Actualités</a>
         <a href="#/classements" data-nav="classements">Classements</a>
+        <a href="#/statistiques" data-nav="statistiques">Stats</a>
         <a href="#/calendrier" data-nav="calendrier">Calendrier</a>
         <a href="#/pilotes" data-nav="pilotes">Pilotes</a>
         <a href="#/ecuries" data-nav="ecuries">Écuries</a>
@@ -32,12 +34,15 @@
         <a href="#/pronos" data-nav="pronos">Pronos</a>
         <a href="#/compte" data-nav="compte">Compte</a>
       </nav>
+      <label class="season-pick"><span>Saison</span><select id="season-select" aria-label="Choisir la saison"><option>2026</option></select></label>
     </div>
   </header>
 
   <div class="demo-banner" id="demo-banner" hidden>
     Aperçu avec des données d'exemple : la source officielle n'a pas pu être jointe depuis cet environnement.
   </div>
+
+  <div class="demo-banner" id="season-banner" hidden></div>
 
   <main id="main" tabindex="-1">
     <div class="loading">Chargement…</div>
@@ -46,7 +51,7 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <span class="logo logo--small">Le dernier<span>/</span>virage</span>
-      <p>Données : <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> et <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>. Site non officiel, sans lien avec la Formula 1. <a href="#/rgpd">Données personnelles</a> · <a href="#/cookies">Cookies</a></p>
+      <p>Données : <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica F1</a> et <a href="https://openf1.org" target="_blank" rel="noopener">OpenF1</a>. Photos des voitures et circuits : <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, licences libres. Site non officiel, sans lien avec la Formula 1. <a href="#/rgpd">Données personnelles</a> · <a href="#/cookies">Cookies</a></p>
     </div>
   </footer>
 

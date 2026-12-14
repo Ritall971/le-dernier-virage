@@ -1,6 +1,24 @@
 // Accès aux données. Jolpica pour la saison, OpenF1 pour le direct et les photos.
 import { CONFIG } from './config.js';
 
+// Saison affichée : choisie dans l'en-tête, gardée d'une visite à l'autre.
+// Les cinq dernières années ; la plus récente suit le calendrier (2027 dès janvier 2027).
+const THIS_YEAR = new Date().getFullYear();
+export const SEASONS = Array.from({ length: 5 }, (_, i) => String(THIS_YEAR - i));
+const SEASON_KEY = 'ldv-season';
+let season = (() => {
+  try { const v = localStorage.getItem(SEASON_KEY); if (SEASONS.includes(v)) return v; } catch { /* stockage bloqué */ }
+  return SEASONS[0];
+})();
+export const getSeason = () => season;
+export const isLatest = () => season === SEASONS[0];
+export function setSeason(v) {
+  if (!SEASONS.includes(v) || v === season) return;
+  season = v;
+  try { localStorage.setItem(SEASON_KEY, v); } catch { /* sans importance */ }
+  window.dispatchEvent(new Event('season-change'));
+}
+
 let demoMode = false;
 let demoModule = null;
 export const isDemo = () => demoMode;
@@ -20,6 +38,28 @@ function cacheSet(key, v) {
 
 const inflight = new Map();
 
+// Jolpica accepte environ 4 requêtes par seconde : on les espace. Au-delà, sa réponse n'a pas
+// d'en-tête CORS et ressemble à une coupure réseau, d'où un second essai avant le mode démo.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let nextSlot = 0;
+let jolpicaOk = false;
+async function jolpicaFetch(path) {
+  for (let attempt = 0; ; attempt++) {
+    const now = Date.now();
+    const wait = Math.max(0, nextSlot - now);
+    nextSlot = Math.max(now, nextSlot) + 300;
+    if (wait) await sleep(wait);
+    try {
+      const res = await fetch(`${CONFIG.jolpica}/${path}`);
+      if (res.ok) jolpicaOk = true;
+      return res;
+    } catch (e) {
+      if (!jolpicaOk || attempt >= 2) throw e;
+      await sleep(1500 * (attempt + 1));
+    }
+  }
+}
+
 async function jolpica(path) {
   const key = `j:${path}`;
   const cached = cacheGet(key);
@@ -29,7 +69,7 @@ async function jolpica(path) {
   const p = (async () => {
     if (!demoMode) {
       try {
-        const res = await fetch(`${CONFIG.jolpica}/${path}`);
+        const res = await jolpicaFetch(path);
         if (res.status === 429) throw new ApiError('La source de données limite les requêtes. Réessaie dans une minute.');
         if (!res.ok) throw new ApiError(`La source de données a répondu ${res.status}.`);
         const json = await res.json();
@@ -37,13 +77,17 @@ async function jolpica(path) {
         return json.MRData;
       } catch (e) {
         if (e instanceof ApiError) throw e;
+        // Jolpica a déjà répondu : c'est une limite de débit passagère, pas une coupure.
+        if (jolpicaOk) throw new ApiError('La source de données limite les requêtes. Réessaie dans une minute.');
         // Réseau injoignable (hors ligne, ou aperçu sans accès Internet) : données d'exemple.
         demoMode = true;
         window.dispatchEvent(new Event('demo-mode'));
       }
     }
+    const demoPath = path.replace(/^([0-9]{4}|current)(?=[./])/, (y) => (y === 'current' || y === SEASONS[0] ? 'current' : 'x'));
+    if (demoPath.startsWith('x')) throw new ApiError('Hors ligne : seule la saison en cours est disponible en aperçu.');
     demoModule ??= await import('./demo.js');
-    return demoModule.demo(path);
+    return demoModule.demo(demoPath);
   })();
   inflight.set(key, p);
   try { return await p; } finally { inflight.delete(key); }
@@ -52,60 +96,124 @@ async function jolpica(path) {
 export class ApiError extends Error {}
 
 // ---------- Saison (Jolpica) ----------
-export async function schedule() {
-  const d = await jolpica('current.json');
+// Chaque fonction prend la saison affichée, sauf si on en précise une ('current' pour les pronostics).
+export async function schedule(s = season) {
+  const d = await jolpica(`${s}.json`);
   return d.RaceTable.Races;
 }
-export async function driverStandings() {
-  const d = await jolpica('current/driverstandings.json');
-  const list = d.StandingsTable.StandingsLists[0];
+async function driverList(s) {
+  const d = await jolpica(`${s}/driverstandings.json`);
+  return d.StandingsTable.StandingsLists[0] || null;
+}
+async function constructorList(s) {
+  const d = await jolpica(`${s}/constructorstandings.json`);
+  return d.StandingsTable.StandingsLists[0] || null;
+}
+export async function driverStandings(s = season) {
+  const list = await driverList(s);
   return { round: Number(list?.round || 0), rows: list?.DriverStandings || [] };
 }
-export async function constructorStandings() {
-  const d = await jolpica('current/constructorstandings.json');
-  const list = d.StandingsTable.StandingsLists[0];
+export async function constructorStandings(s = season) {
+  const list = await constructorList(s);
   return { round: Number(list?.round || 0), rows: list?.ConstructorStandings || [] };
 }
-export async function raceResults(round) {
-  const d = await jolpica(`current/${round}/results.json`);
+export async function raceResults(round, s = season) {
+  const d = await jolpica(`${s}/${round}/results.json`);
   return d.RaceTable.Races[0] || null;
 }
-export async function qualifying(round) {
-  const d = await jolpica(`current/${round}/qualifying.json`);
+export async function qualifying(round, s = season) {
+  const d = await jolpica(`${s}/${round}/qualifying.json`);
   return d.RaceTable.Races[0] || null;
 }
-export async function sprint(round) {
-  const d = await jolpica(`current/${round}/sprint.json`);
+export async function sprint(round, s = season) {
+  const d = await jolpica(`${s}/${round}/sprint.json`);
   return d.RaceTable.Races[0] || null;
 }
-export async function lastRace() {
-  const d = await jolpica('current/last/results.json');
+export async function lastRace(s = season) {
+  const d = await jolpica(`${s}/last/results.json`);
   return d.RaceTable.Races[0] || null;
 }
 // Le vainqueur de chaque course déjà disputée, en une seule requête.
-export async function winners() {
-  const d = await jolpica('current/results/1.json?limit=100');
+export async function winners(s = season) {
+  const d = await jolpica(`${s}/results/1.json?limit=100`);
   return d.RaceTable.Races;
 }
-export async function drivers() {
-  const d = await jolpica('current/drivers.json?limit=100');
+export async function drivers(s = season) {
+  const d = await jolpica(`${s}/drivers.json?limit=100`);
   return d.DriverTable.Drivers;
 }
-export async function constructors() {
-  const d = await jolpica('current/constructors.json?limit=100');
+export async function constructors(s = season) {
+  const d = await jolpica(`${s}/constructors.json?limit=100`);
   return d.ConstructorTable.Constructors;
 }
-export async function circuits() {
-  const d = await jolpica('current/circuits.json?limit=100');
+export async function circuits(s = season) {
+  const d = await jolpica(`${s}/circuits.json?limit=100`);
   return d.CircuitTable.Circuits;
 }
-export async function driverResults(id) {
-  const d = await jolpica(`current/drivers/${encodeURIComponent(id)}/results.json?limit=100`);
+export async function driverResults(id, s = season) {
+  const d = await jolpica(`${s}/drivers/${encodeURIComponent(id)}/results.json?limit=100`);
   return d.RaceTable.Races;
 }
-export async function constructorResults(id) {
-  const d = await jolpica(`current/constructors/${encodeURIComponent(id)}/results.json?limit=100`);
+export async function constructorResults(id, s = season) {
+  const d = await jolpica(`${s}/constructors/${encodeURIComponent(id)}/results.json?limit=100`);
   return d.RaceTable.Races;
+}
+
+// Tous les résultats d'une saison, regroupés par manche (page Statistiques).
+// Jolpica renvoie au plus 100 lignes par requête : on lit les pages l'une après l'autre.
+async function allRows(s, kind, key) {
+  const byRound = {};
+  for (let offset = 0, total = 1; offset < total; offset += 100) {
+    const d = await jolpica(`${s}/${kind}.json?limit=100&offset=${offset}`);
+    total = Number(d.total || 0);
+    for (const r of d.RaceTable.Races) (byRound[r.round] ??= []).push(...r[key]);
+  }
+  return byRound;
+}
+// En aperçu hors ligne, les données d'exemple ne se lisent que manche par manche.
+async function perRound(s, races, fn, key) {
+  const out = {};
+  for (const r of races) {
+    const x = await fn(r.round, s).catch(() => null);
+    if (x?.[key]?.length) out[r.round] = x[key];
+  }
+  return out;
+}
+
+const seasons = new Map();
+export function seasonData(s = season) {
+  if (!seasons.has(s)) {
+    const p = (async () => {
+      const races = await schedule(s);
+      const ds = await driverList(s);
+      const cs = await constructorList(s);
+      let results, quali, sprints;
+      if (demoMode) {
+        results = await perRound(s, races, raceResults, 'Results');
+        quali = await perRound(s, races, qualifying, 'QualifyingResults');
+        sprints = await perRound(s, races, sprint, 'SprintResults');
+      } else {
+        results = await allRows(s, 'results', 'Results');
+        quali = await allRows(s, 'qualifying', 'QualifyingResults');
+        sprints = await allRows(s, 'sprint', 'SprintResults');
+      }
+      const drv = {}, con = {};
+      for (const rows of [...Object.values(results), ...Object.values(quali)]) {
+        for (const x of rows) { drv[x.Driver.driverId] ??= x.Driver; con[x.Constructor.constructorId] ??= x.Constructor; }
+      }
+      return { season: s, races, ds, cs, results, quali, sprint: sprints, drv, con };
+    })();
+    seasons.set(s, p);
+    p.catch(() => seasons.delete(s));
+  }
+  return seasons.get(s);
+}
+
+// Fichiers JSON du site (actualités, présentations des livrées).
+const files = new Map();
+export function siteFile(name) {
+  if (!files.has(name)) files.set(name, fetch(`data/${name}`).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  return files.get(name);
 }
 
 // ---------- Direct (OpenF1) ----------

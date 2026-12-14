@@ -22,7 +22,7 @@ let state = null;
 
 export async function render() {
   state = { session: null, drivers: {}, locked: false, error: '' };
-  const races = await api.schedule();
+  const races = await api.schedule('current'); // le direct suit toujours la saison en cours
   const cur = currentSession(races);
 
   try {

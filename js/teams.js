@@ -10,6 +10,7 @@ const COLORS = {
   rb: '#6692ff',
   haas: '#b6babd',
   sauber: '#52e252',
+  alfa: '#c92d4b',
   audi: '#c1c7cc',
   cadillac: '#d9b45a',
 };
