@@ -71,6 +71,7 @@ async function render() {
 
   if (!view) {
     main.innerHTML = errorBox('Page introuvable', 'Cette adresse ne correspond à aucune page du site.');
+    document.title = 'Page introuvable · Le dernier virage';
     return;
   }
 
@@ -87,6 +88,7 @@ async function render() {
     if (id !== renderId) return;
     console.error(e);
     main.innerHTML = errorBox('Données indisponibles', e.message || 'Impossible de charger les données.', true);
+    document.title = 'Données indisponibles · Le dernier virage';
     main.querySelector('[data-retry]')?.addEventListener('click', render);
   }
 }

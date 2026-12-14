@@ -1,0 +1,45 @@
+# Met à jour les résultats (data/<année>.json) et les actualités (data/news.json).
+# Un commit n'est fait que si un fichier a changé ; Netlify redéploie alors le site.
+name: Mise à jour des données
+
+on:
+  schedule:
+    - cron: '17 */3 * * *' # toutes les 3 heures
+  workflow_dispatch: {} # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+
+jobs:
+  donnees:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Résultats de la saison
+        run: node scripts/snapshot.mjs
+        continue-on-error: true # Jolpica indisponible : on garde le fichier actuel
+
+      - name: Actualités
+        run: node scripts/news.mjs
+        continue-on-error: true
+
+      - name: Enregistrer les changements
+        run: |
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Données mises à jour automatiquement"
+          git push
