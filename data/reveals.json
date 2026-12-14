@@ -1,7 +1,7 @@
 {
   "2027": [
     { "date": "2027-02-18", "team": "all", "label": "Toutes les écuries", "place": "F1 The Show, Unipol Dome, Milan", "note": "Présentation commune de la saison avec les 22 pilotes ; Ferrari y dévoilerait sa livrée. Dates des présentations propres à chaque écurie pas encore annoncées." },
-    { "date": "2027-02-24", "end": "2027-02-27", "team": "test", "label": "Essais de pré-saison", "place": "Bahreïn", "note": "Dates relevées par les sites de suivi, à confirmer." }
+    { "date": "2027-02-24", "end": "2027-02-27", "team": "test", "label": "Essais de pré-saison", "place": "Bahreïn", "note": "Dates officielles du calendrier 2027." }
   ],
   "2026": [
     { "date": "2026-01-15", "team": "red_bull", "label": "Red Bull", "car": "RB22", "place": "Détroit, avec Racing Bulls" },
@@ -12,7 +12,7 @@
     { "date": "2026-01-23", "team": "ferrari", "label": "Ferrari", "car": "SF-26", "place": "En ligne, puis roulage à Fiorano" },
     { "date": "2026-01-23", "team": "alpine", "label": "Alpine", "car": "A526", "place": "Sur un paquebot à Barcelone" },
     { "date": "2026-02-03", "team": "williams", "label": "Williams", "car": "FW48", "place": "Après les essais privés de Barcelone" },
-    { "date": "2026-02-08", "team": "cadillac", "label": "Cadillac", "car": "Première Cadillac", "place": "Publicité pendant le Super Bowl" },
+    { "date": "2026-02-08", "team": "cadillac", "label": "Cadillac", "car": "MAC-26", "place": "Publicité pendant le Super Bowl" },
     { "date": "2026-02-09", "team": "aston_martin", "label": "Aston Martin", "car": "AMR26", "place": "En ligne" },
     { "date": "2026-02-09", "team": "mclaren", "label": "McLaren", "car": "MCL40", "place": "En direct de Bahreïn" }
   ],

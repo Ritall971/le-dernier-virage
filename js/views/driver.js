@@ -24,7 +24,7 @@ export async function render(id) {
   const poles = results.filter((x) => x.res.grid === '1').length;
   const dnf = results.length - classified.length;
   const best = classified.length ? Math.min(...classified.map((x) => Number(x.res.position))) : null;
-  const photo = photos[driver.permanentNumber];
+  const photo = photos[driver.driverId];
 
   return `
   <section class="profile" style="--c:${c}">
