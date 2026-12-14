@@ -9,8 +9,8 @@ const enabled = !reduce && 'IntersectionObserver' in window;
 if (enabled) document.documentElement.classList.add('motion');
 
 // ---------- Apparitions au scroll ----------
-const REVEAL = '.hero__inner, .page-head, .section__head, .card, .row, .race, .stat, .chart, .table-wrap, .session, .profile__inner, .track-wrap, .car-hero, .specs > div, .livery, .notice, .rc, .tabs, .bar, .duel, .news';
-const COUNT = '.card__stat, .row__pts, .stat b, .bar b, .duel__score b';
+const REVEAL = '.hero__inner, .page-head, .section__head, .card, .row, .race, .stat, .chart, .table-wrap, .session, .profile__inner, .track-wrap, .car-hero, .specs > div, .livery, .notice, .rc, .tabs, .bar, .duel, .news, .season-bar, .reveal';
+const COUNT = '.card__stat, .row__pts, .stat b, .bar b, .duel__score b, .season-bar__legend b';
 const COUNT_NOW = '.une__stat b';
 
 const pending = new Set();
