@@ -31,11 +31,28 @@ const decode = (s) => s
   .trim();
 const tag = (xml, name) => { const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`)); return m ? m[1] : ''; };
 
-// Extrait court : la première phrase, 220 caractères au plus.
+// Mentions ajoutées par le flux en tête de certains articles : elles ne disent rien du sujet.
+const BOILERPLATE = [
+  /Cet article est issu du contenu réservé aux abonnés[^.]*\.\s*/i,
+  /Pour accéder à davantage d'analyses[^.]*\.\s*/i,
+  /Magazine, analyses, opinion[^.]*\.\s*/i,
+];
+
+// Extrait court : des phrases entières jusqu'à 80 caractères au moins, 220 au plus.
+// Une première phrase trop courte (« L'heure est au bilan. ») ne suffit pas à dire de quoi parle l'article.
 function teaser(text) {
-  const t = text.replace(/Continuez de lire.*$/i, '').replace(/\s*\.\.\.\s*$/, '').trim();
-  const first = t.match(/^.{40,220}?[.!?](\s|$)/)?.[0].trim();
-  if (first) return first;
+  let t = text.replace(/Continuez de lire.*$/i, '').replace(/\s*(\.\.\.|…)\s*$/, '').trim();
+  for (const re of BOILERPLATE) t = t.replace(re, '');
+  t = t.trim();
+  const sentences = t.match(/[^.!?]+[.!?]+(\s|$)/g) || [];
+  let out = '';
+  for (const s of sentences) {
+    if ((out + s).trim().length > 220) break;
+    out += s;
+    if (out.trim().length >= 80) break;
+  }
+  out = out.trim();
+  if (out.length >= 40) return out;
   return t.length > 220 ? `${t.slice(0, 217).replace(/\s+\S*$/, '')}…` : t;
 }
 
@@ -60,7 +77,8 @@ async function read(feed) {
 }
 
 const data = JSON.parse(fs.readFileSync(FILE, 'utf8'));
-const known = new Set(data.items.map((n) => cleanUrl(n.url)));
+// « exclus » : liens retirés à la main (doublons, hors sujet) que le flux ne doit pas réajouter.
+const known = new Set([...data.items.map((n) => cleanUrl(n.url)), ...(data.exclus || []).map(cleanUrl)]);
 let added = 0;
 for (const feed of FEEDS) {
   try {
