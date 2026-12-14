@@ -2,7 +2,7 @@
 import * as api from '../api.js';
 import { esc, fmtDay, raceName } from '../fmt.js';
 import { teamColor } from '../teams.js';
-import { pageHead, raceItem, sectionHead } from '../ui.js';
+import { pageHead, raceItem } from '../ui.js';
 import { currentSession, nextRace, isDone } from '../season.js';
 
 export const title = () => `Calendrier ${api.getSeason()}`;
@@ -25,12 +25,44 @@ function reveal(r) {
     : `<div class="reveal" style="--c:${c}">${inner}</div>`;
 }
 
-function reveals(list, heading) {
-  if (!list?.length) return '';
-  return `<section class="section">
-    ${sectionHead(heading)}
-    <div class="reveals">${list.map(reveal).join('')}</div>
+// Sections repliables : l'en-tête est un bouton, le contenu se replie en douceur (grille 1fr → 0fr).
+// Le choix de chaque section est retenu dans le navigateur d'une visite à l'autre.
+const FOLD_KEY = 'ldv:replis';
+const readFolds = () => { try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || {}; } catch { return {}; } };
+const saveFold = (id, open) => {
+  try {
+    const all = readFolds();
+    if (open) delete all[id]; else all[id] = false;
+    localStorage.setItem(FOLD_KEY, JSON.stringify(all));
+  } catch { /* stockage bloqué : le choix vaut pour cette visite seulement */ }
+};
+
+function fold(id, heading, meta, content) {
+  const open = readFolds()[id] !== false;
+  return `<section class="section fold${open ? '' : ' is-closed'}" data-fold="${esc(id)}">
+    <h2 class="fold__head">
+      <button type="button" class="fold__btn" aria-expanded="${open}" aria-controls="fold-${esc(id)}">
+        <span class="fold__title">${esc(heading)}</span>
+        <span class="fold__meta">${esc(meta)}</span>
+        <i class="fold__chev" aria-hidden="true"></i>
+      </button>
+    </h2>
+    <div class="fold__body" id="fold-${esc(id)}"${open ? '' : ' inert'}><div class="fold__inner">${content}</div></div>
   </section>`;
+}
+
+const setFold = (sec, open) => {
+  sec.classList.toggle('is-closed', !open);
+  sec.querySelector('.fold__btn').setAttribute('aria-expanded', String(open));
+  sec.querySelector('.fold__body').inert = !open;
+  saveFold(sec.dataset.fold, open);
+};
+
+function reveals(list, id, heading) {
+  if (!list?.length) return '';
+  const left = list.filter((r) => day(r.end || r.date) >= new Date()).length;
+  const meta = `${list.length} date${list.length > 1 ? 's' : ''}${left ? ` · ${left} à venir` : ''}`;
+  return fold(id, heading, meta, `<div class="reveals">${list.map(reveal).join('')}</div>`);
 }
 
 // Avancement de la saison : un segment par manche, rempli quand la course est disputée.
@@ -51,10 +83,21 @@ function seasonBar(races, done, next) {
 // Défilement doux jusqu'à la course choisie, qui s'illumine brièvement.
 export function mount(el) {
   const onClick = (e) => {
+    const head = e.target.closest('.fold__btn');
+    if (head) { const sec = head.closest('.fold'); setFold(sec, sec.classList.contains('is-closed')); return; }
+    const all = e.target.closest('[data-fold-all]');
+    if (all) {
+      const open = all.dataset.foldAll === 'open';
+      for (const sec of el.querySelectorAll('.fold')) setFold(sec, open);
+      return;
+    }
     const btn = e.target.closest('[data-goto]');
     if (!btn) return;
     const row = el.querySelector(`.race[href="#/course/${CSS.escape(btn.dataset.goto)}"]`);
     if (!row) return;
+    // La liste des Grands Prix est peut-être repliée : on l'ouvre avant d'y aller.
+    const sec = row.closest('.fold');
+    if (sec?.classList.contains('is-closed')) setFold(sec, true);
     const smooth = document.documentElement.classList.contains('motion');
     row.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
     row.classList.remove('is-target');
@@ -78,18 +121,19 @@ export async function render() {
   return `${pageHead(`Saison ${season}`, `${races.length} courses au programme, ${done} déjà disputée${done > 1 ? 's' : ''}. Horaires à l'heure de ton appareil.`)}
     <div class="wrap">
       ${seasonBar(races, done, next)}
-      ${api.isLatest() ? reveals(rv?.[upcoming], `À venir : présentations ${upcoming}`) : ''}
-      ${reveals(rv?.[season], `Présentations des livrées ${season}`)}
+      <div class="fold-all">
+        <button type="button" class="link-more" data-fold-all="close">Tout replier</button>
+        <button type="button" class="link-more" data-fold-all="open">Tout déplier</button>
+      </div>
+      ${api.isLatest() ? reveals(rv?.[upcoming], `livrees-${upcoming}`, `Présentations des livrées ${upcoming}`) : ''}
+      ${reveals(rv?.[season], `livrees-${season}`, `Présentations des livrées ${season}`)}
       ${!rv?.[season] ? '<p class="note" style="margin-top:20px">Les dates de présentation des livrées ne sont pas enregistrées pour cette saison.</p>' : ''}
-      <section class="section">
-        ${sectionHead('Les Grands Prix')}
-        <div class="race-list">
+      ${fold(`gp-${season}`, `Les Grands Prix ${season}`, `${races.length} courses · ${done} disputée${done > 1 ? 's' : ''}`, `<div class="race-list">
           ${races.map((r) => raceItem(r, {
             state: isDone(r) ? 'done' : r === next ? 'next' : '',
             winner: byRound[r.round],
             live: live?.race.round === r.round,
           })).join('')}
-        </div>
-      </section>
+        </div>`)}
     </div>`;
 }

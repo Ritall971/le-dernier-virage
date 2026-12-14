@@ -846,3 +846,35 @@ html.motion .race--next::after { animation: race-glow 2.4s ease-in-out infinite;
 @keyframes race-glow { 50% { opacity: .25; } }
 .race.is-target { animation: race-flash 1.4s cubic-bezier(.2,.7,.2,1); }
 @keyframes race-flash { 0%, 35% { background-color: #3a1218; border-left-color: var(--red); } }
+
+/* ---------- Calendrier : sections repliables ---------- */
+.fold-all { display: flex; justify-content: flex-end; gap: 18px; margin-top: 18px; }
+.fold-all .link-more, .fold__btn { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.fold__head { margin: 0; }
+.fold__btn {
+  width: 100%; display: flex; align-items: baseline; gap: 14px; text-align: left;
+  font: inherit; text-transform: inherit; letter-spacing: inherit;
+}
+.fold__title { flex: 0 1 auto; }
+.fold__meta { flex: 1; font: 600 14px var(--text); text-transform: none; letter-spacing: 0; color: var(--dim); }
+.fold__chev {
+  flex: none; align-self: center; width: 12px; height: 12px; margin-right: 4px;
+  border-right: 3px solid var(--dim); border-bottom: 3px solid var(--dim);
+  transform: translateY(-3px) rotate(45deg); transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .2s;
+}
+.fold.is-closed .fold__chev { transform: translateY(2px) rotate(-45deg); }
+.fold__btn:hover .fold__chev, .fold__btn:focus-visible .fold__chev { border-color: var(--red); }
+.fold__btn:hover .fold__title { color: var(--ink); }
+.fold__btn:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.fold__body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1); }
+.fold.is-closed .fold__body { grid-template-rows: 0fr; }
+.fold__inner { min-height: 0; overflow: hidden; transition: opacity .3s; }
+.fold.is-closed .fold__inner { opacity: 0; }
+/* La marge entre l'en-tête et le contenu disparaît avec lui. */
+.fold.section { row-gap: 0; }
+.fold__inner > :first-child { margin-top: 16px; }
+@media (max-width: 720px) {
+  .fold__btn { flex-wrap: wrap; row-gap: 4px; }
+  .fold__meta { order: 3; flex-basis: 100%; }
+  .fold__chev { margin-left: auto; }
+}
