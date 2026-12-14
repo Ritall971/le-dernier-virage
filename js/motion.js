@@ -11,6 +11,7 @@ if (enabled) document.documentElement.classList.add('motion');
 // ---------- Apparitions au scroll ----------
 const REVEAL = '.hero__inner, .page-head, .section__head, .card, .row, .race, .stat, .chart, .table-wrap, .session, .profile__inner, .track-wrap, .car-hero, .specs > div, .livery, .notice, .rc, .tabs';
 const COUNT = '.card__stat, .row__pts, .stat b';
+const COUNT_NOW = '.une__stat b';
 
 const pending = new Set();
 
@@ -56,6 +57,8 @@ export function enhance(root) {
     pending.add(el);
     io.observe(el);
   }
+  // Chiffres de la une : visibles dès l'arrivée, ils défilent sans attendre le scroll.
+  for (const n of root.querySelectorAll(COUNT_NOW)) countUp(n);
 }
 
 // ---------- Chiffres qui défilent ----------

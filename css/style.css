@@ -594,3 +594,114 @@ a.reveal:hover { background: color-mix(in srgb, var(--c) 16%, #0f0f10); }
 a.card:hover .card__img img { transform: scale(1.04); }
 .card--photo .card__num { top: auto; bottom: -24px; }
 .card--photo .card__track { position: absolute; right: 10px; top: 10px; width: 96px; height: 70px; margin: 0; filter: drop-shadow(0 2px 6px #000); }
+
+/* ---------- Accueil : la une ---------- */
+/* Fond à la couleur de l'écurie du leader, portrait en grand à droite, chiffres clés sous le titre. */
+.une { position: relative; overflow: hidden; isolation: isolate; }
+.une::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c, var(--red)) 42%, #0b0b0c) 0%, color-mix(in srgb, var(--c, var(--red)) 14%, #0b0b0c) 48%, #0b0b0c00 82%);
+}
+.une__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 24px; align-items: end; min-height: 440px; padding-block: 44px 0; }
+.une__text { display: grid; gap: 14px; align-content: center; align-self: center; padding-bottom: 40px; }
+.une .eyebrow { color: #f4f1ecc7; }
+.une h1 {
+  margin: 0; font: italic 800 clamp(44px, 7vw, 96px)/0.86 var(--display);
+  text-transform: uppercase; letter-spacing: -.005em; text-wrap: balance;
+}
+.une h1 em { font-style: inherit; color: var(--c, var(--red)); display: block; }
+.une__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 620px; margin-top: 10px; border-top: 1px solid #ffffff24; border-bottom: 1px solid #ffffff24; }
+.une__stat { padding: 14px 0 12px; }
+.une__stat + .une__stat { padding-left: 16px; border-left: 1px solid #ffffff1a; }
+.une__stat b { display: block; font: italic 800 clamp(30px, 3.4vw, 42px)/1 var(--display); font-variant-numeric: tabular-nums; }
+.une__stat span { display: block; margin-top: 4px; font: 700 12px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: #f4f1ecb3; }
+.une__visual { position: relative; align-self: stretch; display: grid; justify-items: end; align-items: end; min-height: 360px; }
+.une__photo { position: relative; z-index: 1; height: min(420px, 100%); width: auto; max-width: 100%; object-fit: contain; object-position: bottom right; mask-image: linear-gradient(180deg, #000 78%, transparent); }
+.une__num {
+  position: absolute; left: 2%; bottom: -6%; pointer-events: none;
+  font: italic 800 clamp(220px, 26vw, 360px)/0.8 var(--display); color: var(--c, var(--red)); opacity: .2;
+}
+.une__badge {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  padding: 8px 14px; font: italic 800 17px/1 var(--display); letter-spacing: .04em; text-transform: uppercase;
+  background: var(--c, var(--red)); color: #0b0b0c;
+}
+
+/* Deux colonnes sous la une : classement à gauche, courses et constructeurs à droite. */
+.une-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(300px, 1fr); gap: 0 32px; align-items: start; }
+.une-side { display: grid; min-width: 0; }
+.une-side .section h2 { font-size: 24px; }
+.podium--compact { gap: 10px; }
+.podium--compact .card { padding: 14px 14px 14px; min-height: 172px; }
+.podium--compact .card__name { font-size: 26px; text-shadow: 0 1px 10px #0b0b0c, 0 0 2px #0b0b0c; }
+.podium--compact .card__name small { font-size: 15px; }
+.podium--compact .card__photo { height: 80%; max-width: 50%; object-fit: contain; object-position: bottom right; }
+.une-side .card__pos { text-transform: uppercase; }
+.podium--compact .card__stat { font-size: 26px; }
+.rows--compact .row { padding-block: 8px; grid-template-columns: 32px minmax(0, 1fr) auto auto; gap: 10px; }
+.rows--compact .row__name { font-size: 18px; }
+.rows--compact .row__name span { font-size: 14px; margin-left: 8px; }
+.rows--compact .row__extra { font-size: 13px; }
+.rows--compact .row__pts { font-size: 20px; }
+.next-card { display: grid; gap: 10px; }
+.next-card .card__name small { display: block; margin-top: 4px; font: 700 18px/1.1 var(--display); color: var(--dim); font-style: normal; letter-spacing: .04em; }
+.next-card__count { position: relative; display: grid; gap: 2px; }
+.next-card__count small { color: var(--dim); font-size: 13px; }
+.next-card__note { position: relative; margin: 0; color: #d6d2cc; font-size: 14px; }
+.sessions--compact { position: relative; gap: 4px; }
+.sessions--compact .session { padding: 7px 10px; font-size: 13px; background: #0b0b0c99; }
+.sessions--compact .session b { font-size: 14px; }
+.win-card { min-height: 128px; }
+.win-card .card__photo { height: 112%; bottom: -12%; max-width: 46%; object-fit: contain; object-position: bottom right; }
+
+@media (max-width: 1023px) {
+  .une-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  /* Le portrait passe derrière le texte, en filigrane, pour garder le titre lisible. */
+  .une__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 28px 0; }
+  .une__text { padding-bottom: 24px; }
+  .une__visual { position: absolute; inset: 0 0 0 auto; width: 62%; min-height: 0; opacity: .28; }
+  .une__num { display: none; }
+  .une__badge { display: none; }
+  .une__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .une__stat:nth-child(3) { padding-left: 0; border-left: 0; }
+  .une__stat:nth-child(n + 3) { border-top: 1px solid #ffffff1a; }
+  .podium--compact .card { min-height: 140px; }
+}
+
+/* ---------- Animations de l'accueil ----------
+   Entrée de la une au chargement, dans l'ordre de lecture : fond, titre, chiffres, puis portrait et badge.
+   Les états de départ ne vivent que dans les @keyframes : sans animation, tout est visible. */
+@keyframes une-rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes une-fade { from { opacity: 0; } }
+@keyframes une-slide { from { opacity: 0; transform: translateX(56px); } }
+@keyframes une-num { from { opacity: 0; transform: translateX(40px) scale(.92); } }
+@keyframes une-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes kerb-run { from { background-position: -192px 0; } }
+@keyframes tick { from { opacity: .3; transform: translateY(-6px); } }
+html.motion .une::before { animation: une-fade 1s ease-out both; }
+html.motion .une .eyebrow { animation: une-rise .7s cubic-bezier(.2,.7,.2,1) .05s both; }
+html.motion .une h1 { animation: une-rise .8s cubic-bezier(.2,.7,.2,1) .14s both; }
+html.motion .une__stat { animation: une-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+html.motion .une__stat:nth-child(1) { animation-delay: .3s; }
+html.motion .une__stat:nth-child(2) { animation-delay: .36s; }
+html.motion .une__stat:nth-child(3) { animation-delay: .42s; }
+html.motion .une__stat:nth-child(4) { animation-delay: .48s; }
+html.motion .une__photo { animation: une-slide 1s cubic-bezier(.16,1,.3,1) .2s both; will-change: translate; }
+html.motion .une__num { animation: une-num 1.1s cubic-bezier(.16,1,.3,1) .1s both; }
+html.motion .une__badge { animation: une-wipe .55s cubic-bezier(.7,0,.2,1) .7s both; }
+/* Le vibreur défile une fois, comme une voiture qui passe dessus. */
+html.motion .une .kerb { animation: kerb-run 1.4s cubic-bezier(.16,1,.3,1) .1s both; }
+.countdown.tick { animation: tick .45s cubic-bezier(.2,.7,.2,1); }
+
+/* Portraits du podium et du vainqueur : ils montent après leur carte, puis réagissent au survol. */
+.podium--compact .card__photo, .win-card .card__photo { transform-origin: bottom right; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+html.motion .podium--compact .card.rv:not(.in) .card__photo, html.motion .win-card.rv:not(.in) .card__photo { opacity: 0; transform: translateY(18px); }
+html.motion .podium--compact .card.rv.in:not(.done) .card__photo, html.motion .win-card.rv.in:not(.done) .card__photo {
+  transition: opacity .6s ease calc(var(--d, 0ms) + .25s), transform .7s cubic-bezier(.2,.7,.2,1) calc(var(--d, 0ms) + .25s);
+}
+.podium--compact a.card:hover .card__photo, a.win-card:hover .card__photo { transform: scale(1.04); transition-delay: 0s; }
+/* La barre de couleur des lignes s'épaissit au survol. */
+.une-grid a.row { transition: background-color .2s, box-shadow .2s; }
+.une-grid a.row:hover { box-shadow: inset 3px 0 0 var(--c, #444); }
