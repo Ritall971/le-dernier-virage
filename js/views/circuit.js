@@ -6,6 +6,7 @@ import { kerb, sectionHead, empty } from '../ui.js';
 import { sessionsOf, isDone } from '../season.js';
 import { trackSvg, trackInfo } from './track.js';
 import { LAP_RECORDS } from '../lap-records.js';
+import { CIRCUIT_PHOTOS, photoFigure } from '../media.js';
 
 let currentTitle = 'Circuit';
 export const title = () => currentTitle;
@@ -13,7 +14,7 @@ export const title = () => currentTitle;
 export async function render(id) {
   const races = await api.schedule();
   const race = races.find((r) => r.Circuit.circuitId === id);
-  if (!race) throw new Error('Ce circuit n\'est pas au calendrier de la saison.');
+  if (!race) throw new Error(`Ce circuit n'est pas au calendrier de la saison ${api.getSeason()}.`);
   const circ = race.Circuit;
   const loc = circ.Location;
   currentTitle = circ.circuitName;
@@ -36,6 +37,8 @@ export async function render(id) {
     </div>
     ${kerb()}
   </section>
+
+  ${CIRCUIT_PHOTOS[id] ? `<div class="wrap section"><div class="circuit-photo">${photoFigure(CIRCUIT_PHOTOS[id], circ.circuitName)}</div></div>` : ''}
 
   ${trackBlock(id)}
 

@@ -12,7 +12,7 @@ export async function render(id) {
   const [ds, races, photos] = await Promise.all([api.driverStandings(), api.driverResults(id), api.driverPhotos()]);
   const st = ds.rows.find((s) => s.Driver.driverId === id);
   const driver = st?.Driver || races[0]?.Results[0]?.Driver;
-  if (!driver) throw new Error('Ce pilote ne figure pas dans la saison en cours.');
+  if (!driver) throw new Error(`Ce pilote ne figure pas dans la saison ${api.getSeason()}.`);
   currentTitle = `${driver.givenName} ${driver.familyName}`;
 
   const team = st?.Constructors.at(-1) || races.at(-1)?.Results[0]?.Constructor;

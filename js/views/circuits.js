@@ -4,17 +4,20 @@ import { esc, country, fmtRange, raceName } from '../fmt.js';
 import { pageHead } from '../ui.js';
 import { weekendStart, raceStart, isDone } from '../season.js';
 import { trackSvg } from './track.js';
+import { CIRCUIT_PHOTOS } from '../media.js';
 
 export const title = () => 'Circuits';
 
 export async function render() {
   const races = await api.schedule();
-  return `${pageHead('Circuits', `${races.length} circuits accueillent la Formule 1 cette saison.`)}
+  return `${pageHead('Circuits', `${races.length} circuits au calendrier de la saison ${api.getSeason()}.`)}
     <div class="wrap section">
       <div class="grid">
         ${races.map((r) => {
           const loc = r.Circuit.Location;
-          return `<a class="card card--track" href="#/circuits/${esc(r.Circuit.circuitId)}" style="--c:${isDone(r) ? '#55524e' : '#ff2a3c'}">
+          const p = CIRCUIT_PHOTOS[r.Circuit.circuitId];
+          return `<a class="card card--track ${p ? 'card--photo' : ''}" href="#/circuits/${esc(r.Circuit.circuitId)}" style="--c:${isDone(r) ? '#55524e' : '#ff2a3c'}">
+            ${p ? `<div class="card__img"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"></div>` : ''}
             <div class="card__num" aria-hidden="true">${esc(r.round)}</div>
             <div class="card__track" aria-hidden="true">${trackSvg(r.Circuit.circuitId, { mini: true, color: isDone(r) ? '#8a857f' : '#ff2a3c' })}</div>
             <div class="card__pos">${esc(country(loc.country))}</div>

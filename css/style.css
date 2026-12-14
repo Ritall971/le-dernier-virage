@@ -468,3 +468,78 @@ html.motion .rv.in .track__line { transition: stroke-dashoffset 2.4s cubic-bezie
 }
 .credit:hover { text-decoration: underline; }
 .car-hero:has(.car-photo) { padding: 0; }
+
+
+/* ---------- Choix de la saison ---------- */
+.season-pick { display: inline-flex; align-items: center; gap: 8px; font: 700 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.season-pick select {
+  font: italic 800 18px/1 var(--display); color: var(--ink); background: var(--surface-2); border: 1px solid var(--line);
+  padding: 8px 30px 8px 12px; min-height: 40px; cursor: pointer; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--red) 50%), linear-gradient(135deg, var(--red) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.season-pick select:hover { border-color: var(--red); }
+.demo-banner b { color: #fff; }
+.banner-btn { margin-left: 10px; background: none; border: 1px solid #ffe08a88; color: #ffe08a; padding: 4px 10px; cursor: pointer; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.banner-btn:hover { background: #ffe08a; color: #3a2a00; }
+@media (max-width: 720px) {
+  .season-pick { order: 1; }
+  .season-pick span { display: none; }
+  .site-nav { order: 2; }
+}
+
+/* ---------- Statistiques ---------- */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 28px; align-items: start; }
+.stat-grid .section { align-content: start; }
+.bars { display: grid; gap: 4px; }
+.bar { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) 3.4em; gap: 10px; align-items: center; padding: 7px 12px; background: var(--surface); text-decoration: none; }
+.bar:hover { background: color-mix(in srgb, var(--c) 16%, #0f0f10); }
+.bar__name { font: 700 16px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar__track { height: 10px; background: #ffffff0d; }
+.bar__track i { display: block; height: 100%; background: var(--c); transform: skewX(-12deg); transform-origin: left; }
+.bar b { font: 800 18px var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.duels { display: grid; gap: 6px; }
+.duel { background: var(--surface); padding: 10px 14px; border-left: 4px solid var(--c); display: grid; gap: 6px; }
+.duel__names { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.duel__names a { font: 700 16px var(--display); text-transform: uppercase; text-decoration: none; }
+.duel__names a:hover { color: var(--c); }
+.duel__names span { font-size: 12px; color: var(--faint); text-align: center; }
+.duel__bar { height: 8px; background: #ffffff26; }
+.duel__bar i { display: block; height: 100%; background: var(--c); }
+.duel__score { display: flex; justify-content: space-between; font: 800 18px var(--display); font-variant-numeric: tabular-nums; }
+
+/* ---------- Actualités ---------- */
+.news-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.news { background: var(--surface); padding: 16px 18px; border-top: 3px solid var(--c); display: flex; flex-direction: column; gap: 8px; }
+.news__meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--dim); }
+.news h3 { margin: 0; font: italic 800 24px/1.02 var(--display); text-transform: uppercase; }
+.news p { margin: 0; color: #d6d2cc; font-size: 15px; flex: 1; }
+.news__src { font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; }
+.news__src:hover { color: var(--ink); }
+
+/* ---------- Présentations des livrées ---------- */
+.reveals { display: grid; gap: 6px; }
+.reveal { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 10px 16px; background: var(--surface); border-left: 4px solid var(--c); text-decoration: none; }
+a.reveal:hover { background: color-mix(in srgb, var(--c) 16%, #0f0f10); }
+.reveal__date { font: italic 800 20px/1.05 var(--display); text-transform: uppercase; }
+.reveal__body { display: grid; gap: 2px; min-width: 0; }
+.reveal__body b { font: 700 19px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+.reveal__body b span { color: var(--dim); margin-left: 6px; }
+.reveal__body small { color: var(--dim); font-size: 13px; }
+.reveal .chip:not(.chip--next) { background: #ffffff12; color: var(--dim); }
+@media (max-width: 600px) {
+  .reveal { grid-template-columns: minmax(0, 1fr) auto; }
+  .reveal__body { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- Photos (voitures, circuits) ---------- */
+.photo-fig { position: relative; margin: 0; overflow: hidden; }
+.photo-fig .car-photo { opacity: 1; }
+.circuit-photo .car-photo { aspect-ratio: 21 / 9; max-height: 460px; }
+.card--photo { padding-top: 0; }
+.card__img { margin: 0 -18px 12px; aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.card__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, #0c0c0c); }
+a.card:hover .card__img img { transform: scale(1.04); }
+.card--photo .card__num { top: auto; bottom: -24px; }
+.card--photo .card__track { position: absolute; right: 10px; top: 10px; width: 96px; height: 70px; margin: 0; filter: drop-shadow(0 2px 6px #000); }

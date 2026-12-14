@@ -4,7 +4,7 @@ import { esc, nat, raceName } from '../fmt.js';
 import { teamColor, teamKey } from '../teams.js';
 import { TEAM_DATA, SPECS_2026 } from '../team-data.js';
 import { carSvg } from './car.js';
-import { hydratePhotos } from '../photos.js';
+import { CAR_PHOTOS, photoFigure } from '../media.js';
 import { sectionHead, driverCard, empty, logoImg } from '../ui.js';
 import { pointsChart } from './chart.js';
 
@@ -17,7 +17,7 @@ export async function render(id) {
   ]);
   const st = cs.rows.find((s) => s.Constructor.constructorId === id);
   const team = st?.Constructor || races[0]?.Results[0]?.Constructor;
-  if (!team) throw new Error('Cette écurie ne figure pas dans la saison en cours.');
+  if (!team) throw new Error(`Cette écurie ne figure pas dans la saison ${api.getSeason()}.`);
   currentTitle = team.name;
 
   const c = teamColor(id);
@@ -30,7 +30,7 @@ export async function render(id) {
   <section class="profile" style="--c:${c}">
     <div class="wrap profile__inner">
       <div>
-        <div class="eyebrow">${st ? `P${esc(st.position)} au championnat constructeurs` : 'Saison en cours'}</div>
+        <div class="eyebrow">${st ? `P${esc(st.position)} au championnat constructeurs ${esc(api.getSeason())}` : `Saison ${esc(api.getSeason())}`}</div>
         <h1>${esc(team.name)}</h1>
         <div class="facts"><span>Nationalité <b>${esc(nat(team.nationality))}</b></span><span>Pilotes <b>${drivers.map((d) => esc(d.Driver.familyName)).join(', ') || '–'}</b></span></div>
       </div>
@@ -77,30 +77,35 @@ export async function render(id) {
   </div>`;
 }
 
+// Les fiches techniques suivent l'écurie actuelle (Sauber puis Audi, AlphaTauri puis Racing Bulls).
+const DATA_KEY = { sauber: 'audi', alfa: 'audi', alphatauri: 'rb' };
+
 function carBlock(id, name) {
-  const data = TEAM_DATA[teamKey(id)];
+  const key = DATA_KEY[id] || teamKey(id);
+  const data = TEAM_DATA[key];
   if (!data) return '';
-  const current = data.liveries.at(-1);
-  const specs = [['Châssis', data.car], ['Moteur', data.engine], ['Base', data.base], ...SPECS_2026];
+  const season = Number(api.getSeason());
+  const current = data.liveries.find((l) => l.year === season) || data.liveries.at(-1);
+  const specs = season === 2026
+    ? [['Châssis', current.car], ['Moteur', data.engine], ['Base', data.base], ...SPECS_2026]
+    : [['Châssis', current.car], ['Saison', String(current.year)]];
+  const media = (l, cls) => {
+    const p = CAR_PHOTOS[`${key}-${l.year}`];
+    return p ? photoFigure(p, `${name} ${l.car}, saison ${l.year}`, cls) : carSvg(l, `${name} ${l.car}`);
+  };
   return `<section class="section">
-    ${sectionHead(`La voiture : ${data.car}`)}
-    <div class="car-hero" style="--c:${current.primary}" data-photo="${esc(current.q)}" data-must="${esc(current.car)}">
-      ${carSvg(current, `${name} ${data.car}`)}
-    </div>
+    ${sectionHead(`La voiture : ${current.car}`)}
+    <div class="car-hero" style="--c:${current.primary}">${media(current)}</div>
     <dl class="specs">${specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </section>
   <section class="section">
     ${sectionHead('Les livrées')}
     <div class="liveries">
-      ${data.liveries.slice().reverse().map((l) => `<figure class="livery">
-        <div class="livery__media" data-photo="${esc(l.q)}" data-must="${esc(l.car)}">${carSvg(l, `Livrée ${l.year}`)}</div>
+      ${data.liveries.filter((l) => l.year <= season).reverse().map((l) => `<figure class="livery">
+        <div class="livery__media">${media(l)}</div>
         <figcaption><b>${l.year}</b> ${esc(l.car)}${l.note ? `<span>${esc(l.note)}</span>` : ''}</figcaption>
       </figure>`).join('')}
     </div>
-    <p class="note">Photos libres de droits issues de Wikimedia Commons (auteur et licence sous chaque photo). Quand aucune photo libre n'existe encore, une illustration aux couleurs de la livrée la remplace.</p>
+    <p class="note">Photos libres de droits issues de Wikimedia Commons, vérifiées une à une (auteur et licence sous chaque photo). Quand aucune photo libre n'existe, une illustration aux couleurs de la livrée la remplace.</p>
   </section>`;
-}
-
-export function mount(el) {
-  hydratePhotos(el);
 }

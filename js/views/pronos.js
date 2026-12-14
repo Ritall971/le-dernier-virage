@@ -20,10 +20,10 @@ let state = null;
 
 // Pilotes de la saison, dans l'ordre du championnat, avec la couleur de leur écurie.
 export async function driverList() {
-  const ds = await api.driverStandings().catch(() => ({ rows: [] }));
+  const ds = await api.driverStandings('current').catch(() => ({ rows: [] }));
   let list = ds.rows.map((s) => ({ id: s.Driver.driverId, name: `${s.Driver.givenName} ${s.Driver.familyName}`, short: s.Driver.familyName, team: s.Constructors.at(-1) }));
   if (!list.length) {
-    const ds2 = await api.drivers();
+    const ds2 = await api.drivers('current');
     list = ds2.map((d) => ({ id: d.driverId, name: `${d.givenName} ${d.familyName}`, short: d.familyName, team: null }));
   }
   return list;

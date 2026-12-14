@@ -1,6 +1,6 @@
 // Point d'entrée : navigation entre les pages (routes en #/...), menu mobile, bandeau d'aperçu.
 import { esc } from './fmt.js';
-import { schedule } from './api.js';
+import { schedule, SEASONS, getSeason, setSeason, isLatest } from './api.js';
 import { currentSession } from './season.js';
 import { enhance, initHeader, initMagnet } from './motion.js';
 
@@ -15,6 +15,8 @@ import * as team from './views/team.js';
 import * as circuitsView from './views/circuits.js';
 import * as circuit from './views/circuit.js';
 import * as live from './views/live.js';
+import * as stats from './views/stats.js';
+import * as news from './views/news.js';
 import * as pronos from './views/pronos.js';
 import * as account from './views/account.js';
 import * as privacy from './views/privacy.js';
@@ -25,6 +27,8 @@ import { handleEmailReturn } from './auth.js';
 const ROUTES = [
   [/^\/?$/, home, ''],
   [/^\/direct$/, live, 'direct'],
+  [/^\/actualites$/, news, 'actualites'],
+  [/^\/statistiques$/, stats, 'statistiques'],
   [/^\/classements(?:\/(pilotes|ecuries))?$/, standings, 'classements'],
   [/^\/calendrier$/, calendar, 'calendrier'],
   [/^\/course\/(\d+)$/, race, 'calendrier'],
@@ -97,6 +101,27 @@ menuBtn.addEventListener('click', () => {
 });
 
 window.addEventListener('demo-mode', () => { document.getElementById('demo-banner').hidden = false; });
+
+// Choix de la saison : toutes les pages se recalculent pour l'année choisie.
+const seasonSelect = document.getElementById('season-select');
+const seasonBanner = document.getElementById('season-banner');
+seasonSelect.innerHTML = SEASONS.map((s) => `<option value="${s}">${s}</option>`).join('');
+function syncSeason() {
+  seasonSelect.value = getSeason();
+  seasonBanner.hidden = isLatest();
+  seasonBanner.innerHTML = isLatest() ? '' : `Tu consultes la saison <b>${esc(getSeason())}</b>. <button type="button" class="banner-btn">Revenir à ${esc(SEASONS[0])}</button>`;
+}
+seasonSelect.addEventListener('change', () => setSeason(seasonSelect.value));
+seasonBanner.addEventListener('click', (e) => { if (e.target.closest('.banner-btn')) setSeason(SEASONS[0]); });
+window.addEventListener('season-change', () => {
+  syncSeason();
+  // Une fiche de course, de pilote ou d'écurie d'une autre saison n'existe pas forcément : retour à la liste.
+  const p = location.hash.replace(/^#/, '');
+  const parent = p.match(/^\/(course|circuits|pilotes|ecuries)\//)?.[1];
+  if (parent) location.hash = `#/${parent === 'course' ? 'calendrier' : parent}`;
+  else render();
+});
+syncSeason();
 window.addEventListener('hashchange', render);
 
 // Point rouge sur « Direct » quand une session est en cours.
