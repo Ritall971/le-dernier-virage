@@ -1,7 +1,7 @@
 // Statistiques de la saison choisie : victoires, poles, podiums, meilleurs tours, abandons,
 // évolution du championnat, duels entre coéquipiers en qualifications, places gagnées.
 import * as api from '../api.js';
-import { esc } from '../fmt.js';
+import { esc, raceName } from '../fmt.js';
 import { teamColor } from '../teams.js';
 import { pageHead, sectionHead, empty } from '../ui.js';
 
@@ -114,8 +114,8 @@ export async function render() {
 
     <section class="section">
       ${sectionHead('Évolution du championnat')}
-      <div class="chart">${lineChart(series, done.map((r) => r.round))}</div>
-      <p class="note">Points cumulés après chaque manche, sprints compris.</p>
+      <div class="chart">${lineChart(series, done)}<div class="lc-tip" aria-hidden="true"></div></div>
+      <p class="note">Points cumulés après chaque manche, sprints compris. Survolez ou touchez le graphique (ou utilisez les flèches du clavier) pour lire le classement à chaque manche.</p>
     </section>
 
     <div class="stat-grid">
@@ -137,7 +137,7 @@ export async function render() {
           const tot = a[1] + b[1];
           return `<div class="duel" style="--c:${teamColor(x.team)}">
             <div class="duel__names"><a href="#/pilotes/${esc(a[0])}">${esc(drvName(a[0]))}</a><span>${esc(d.con[x.team]?.name || x.team)}</span><a href="#/pilotes/${esc(b[0])}">${esc(drvName(b[0]))}</a></div>
-            <div class="duel__bar"><i style="width:${(a[1] / tot * 100).toFixed(1)}%"></i></div>
+            <div class="duel__bar"><i style="width:${(a[1] / tot * 100).toFixed(1)}%;--s:${(tot / 2 / Math.max(a[1], 1)).toFixed(3)}"></i></div>
             <div class="duel__score"><b>${a[1]}</b><b>${b[1]}</b></div>
           </div>`;
         }).join('')}</div>` : empty('Pas assez de qualifications.')}
@@ -148,21 +148,112 @@ export async function render() {
 }
 
 // Courbes de points cumulés, une par pilote, étiquetées en bout de ligne.
-function lineChart(series, rounds) {
+// Les courbes se dessinent de gauche à droite à l'apparition (masque qui s'élargit, compatible pointillés).
+// Les positions de chaque point sont gardées dans data-lc pour le curseur de lecture (voir mount).
+function lineChart(series, races) {
   const W = 760, H = 300, padL = 36, padR = 120, padT = 14, padB = 26;
   const max = Math.max(10, ...series.flatMap((s) => s.values));
   const top = Math.ceil(max / 50) * 50;
-  const x = (i) => padL + (rounds.length > 1 ? i / (rounds.length - 1) : 0) * (W - padL - padR);
+  const x = (i) => padL + (races.length > 1 ? i / (races.length - 1) : 0) * (W - padL - padR);
   const y = (v) => H - padB - (v / top) * (H - padB - padT);
   const ticks = [0, top / 2, top];
   // Étiquettes de fin écartées pour ne pas se chevaucher.
-  const ends = series.map((s) => ({ s, y: y(s.values.at(-1)) })).sort((a, b) => a.y - b.y);
+  const ends = series.map((s, i) => ({ s, i, y: y(s.values.at(-1)) })).sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
-  const step = Math.ceil(rounds.length / 12);
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution des points au championnat">
+  const step = Math.ceil(races.length / 12);
+  const pts = (s) => s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const data = {
+    w: W,
+    x: races.map((_, i) => +x(i).toFixed(1)),
+    y: series.map((s) => s.values.map((v) => +y(v).toFixed(1))),
+    v: series.map((s) => s.values),
+    n: series.map((s) => s.name),
+    c: series.map((s) => s.color),
+    r: races.map((r) => `Manche ${r.round} · ${raceName(r.raceName)}`),
+  };
+  return `<svg class="lc" viewBox="0 0 ${W} ${H}" role="img" tabindex="0" aria-label="Évolution des points au championnat" data-lc="${esc(JSON.stringify(data))}">
+    <defs><clipPath id="lc-clip"><rect class="lc-clip" x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>
     ${ticks.map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="#ffffff1a"/><text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
-    ${rounds.map((r, i) => (i % step === 0 || i === rounds.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(r)}</text>` : '')).join('')}
-    ${series.map((s) => `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="7 5"' : ''} points="${s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"><title>${esc(s.name)}</title></polyline>`).join('')}
-    ${ends.map(({ s, y: ly }) => `<text class="lbl" x="${W - padR + 8}" y="${ly + 4}" style="fill:${s.color}">${esc(s.name)} ${s.values.at(-1)}</text>`).join('')}
+    ${races.map((r, i) => (i % step === 0 || i === races.length - 1 ? `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(r.round)}</text>` : '')).join('')}
+    <line class="lc-cur" x1="0" x2="0" y1="${padT}" y2="${H - padB}"/>
+    <g clip-path="url(#lc-clip)">
+      ${series.map((s, i) => `<polyline class="lc-line" data-i="${i}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="7 5"' : ''} points="${pts(s)}"/>`).join('')}
+    </g>
+    ${series.map((s, i) => `<circle class="lc-dot" data-i="${i}" r="4.5" cx="0" cy="0" fill="${s.color}"/>`).join('')}
+    ${series.map((s, i) => `<polyline class="lc-hit" data-i="${i}" points="${pts(s)}"><title>${esc(s.name)}</title></polyline>`).join('')}
+    ${ends.map(({ s, i, y: ly }) => `<text class="lbl lc-lbl" data-i="${i}" x="${W - padR + 8}" y="${ly + 4}" style="fill:${s.color}">${esc(s.name)} ${s.values.at(-1)}</text>`).join('')}
   </svg>`;
+}
+
+// Curseur de lecture (souris, doigt ou flèches du clavier) et mise en avant d'un pilote au survol.
+export function mount(main) {
+  const svg = main.querySelector('.lc');
+  if (!svg) return;
+  const chart = svg.closest('.chart');
+  const tip = chart.querySelector('.lc-tip');
+  const cur = svg.querySelector('.lc-cur');
+  const dots = [...svg.querySelectorAll('.lc-dot')];
+  const marked = [...svg.querySelectorAll('[data-i]')];
+  const D = JSON.parse(svg.dataset.lc);
+  let at = -1;
+  let focus = null;
+
+  const setFocus = (i) => {
+    if (i === focus) return;
+    focus = i;
+    svg.classList.toggle('lc--focus', i != null);
+    for (const el of marked) el.classList.toggle('on', el.dataset.i === i);
+    for (const row of tip.querySelectorAll('[data-i]')) row.classList.toggle('on', row.dataset.i === i);
+  };
+
+  const show = (i) => {
+    i = Math.max(0, Math.min(D.x.length - 1, i));
+    if (i === at) return;
+    at = i;
+    chart.classList.add('lc-on');
+    cur.style.transform = `translateX(${D.x[i]}px)`;
+    dots.forEach((d, k) => { d.style.transform = `translate(${D.x[i]}px, ${D.y[k][i]}px)`; });
+    const rows = D.n.map((n, k) => ({ k, n, v: D.v[k][i], g: D.v[k][i] - (i ? D.v[k][i - 1] : 0) })).sort((a, b) => b.v - a.v);
+    tip.innerHTML = `<b>${esc(D.r[i])}</b>${rows.map((r) => `<div class="lc-tip__row${String(r.k) === focus ? ' on' : ''}" data-i="${r.k}" style="--c:${D.c[r.k]}"><i></i><span>${esc(r.n)}</span><em>${r.g ? `+${r.g}` : ''}</em><b>${r.v}</b></div>`).join('')}`;
+    // La fiche suit le curseur et passe à gauche dans la seconde moitié du graphique.
+    const box = svg.getBoundingClientRect();
+    const host = chart.getBoundingClientRect();
+    const px = box.left - host.left + (D.x[i] / D.w) * box.width;
+    const left = px > host.width * 0.55;
+    const tx = left ? px - tip.offsetWidth - 14 : px + 14;
+    tip.style.transform = `translateX(${Math.max(4, Math.min(host.width - tip.offsetWidth - 4, tx))}px)`;
+  };
+
+  const hide = () => { at = -1; chart.classList.remove('lc-on'); };
+
+  const nearest = (e) => {
+    const box = svg.getBoundingClientRect();
+    const ux = ((e.clientX - box.left) / box.width) * D.w;
+    let best = 0;
+    for (let i = 1; i < D.x.length; i++) if (Math.abs(D.x[i] - ux) < Math.abs(D.x[best] - ux)) best = i;
+    return best;
+  };
+
+  const onMove = (e) => show(nearest(e));
+  const onLeave = (e) => { if (e.pointerType === 'mouse') { hide(); setFocus(null); } };
+  const onOver = (e) => setFocus(e.target.closest?.('.lc-hit, .lc-lbl')?.dataset.i ?? null);
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show(at < 0 ? D.x.length - 1 : at + (e.key === 'ArrowRight' ? 1 : -1));
+    } else if (e.key === 'Escape') hide();
+  };
+  const onFocus = () => show(D.x.length - 1);
+  // Au doigt, la fiche reste affichée jusqu'à un appui en dehors du graphique.
+  const onDocDown = (e) => { if (!svg.contains(e.target)) { hide(); setFocus(null); } };
+
+  svg.addEventListener('pointermove', onMove);
+  svg.addEventListener('pointerdown', onMove);
+  svg.addEventListener('pointerleave', onLeave);
+  svg.addEventListener('pointerover', onOver);
+  svg.addEventListener('keydown', onKey);
+  svg.addEventListener('focus', onFocus);
+  svg.addEventListener('blur', hide);
+  document.addEventListener('pointerdown', onDocDown);
+  return () => document.removeEventListener('pointerdown', onDocDown);
 }

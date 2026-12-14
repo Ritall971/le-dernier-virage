@@ -717,3 +717,52 @@ html.motion .podium--compact .card.rv.in:not(.done) .card__photo, html.motion .w
 .podium--compact a.card:hover .card__photo, a.win-card:hover .card__photo { transform: scale(1.04); transition-delay: 0s; }
 /* La barre de couleur des lignes s'épaissit au survol. */
 a.row:hover::before { width: 7px; }
+
+/* ---------- Statistiques : graphique et barres animés ---------- */
+.chart { position: relative; }
+.lc { touch-action: pan-y; cursor: crosshair; }
+.lc:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.lc-line, .lc-lbl { transition: opacity .25s, stroke-width .25s; }
+.lc-hit { fill: none; stroke: transparent; stroke-width: 14; stroke-linejoin: round; pointer-events: stroke; cursor: pointer; }
+.lc-lbl { cursor: pointer; }
+.lc--focus .lc-line:not(.on), .lc--focus .lc-lbl:not(.on), .lc--focus .lc-dot:not(.on) { opacity: .2; }
+.lc--focus .lc-line.on { stroke-width: 4; }
+.lc-cur { stroke: #ffffff59; stroke-width: 1; stroke-dasharray: 3 4; }
+.lc-dot { stroke: #0b0b0c; stroke-width: 2; }
+.lc-cur, .lc-dot { opacity: 0; pointer-events: none; transition: opacity .2s, transform .18s cubic-bezier(.2,.7,.2,1); }
+.lc-on .lc-cur, .lc-on .lc-dot { opacity: 1; }
+.lc-tip {
+  position: absolute; top: 14px; left: 0; z-index: 2; min-width: 190px; padding: 8px 10px; pointer-events: none;
+  background: #0b0b0cf2; border-left: 3px solid var(--red); box-shadow: 0 8px 24px #0008;
+  opacity: 0; transition: opacity .2s, transform .18s cubic-bezier(.2,.7,.2,1);
+}
+.lc-on .lc-tip { opacity: 1; }
+.lc-tip > b { display: block; margin-bottom: 6px; font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.lc-tip__row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto 3ch; gap: 8px; align-items: center; padding: 2px 0; font-size: 14px; transition: opacity .2s; }
+.lc-tip__row i { width: 10px; height: 10px; background: var(--c); transform: skewX(-12deg); }
+.lc-tip__row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.lc-tip__row em { font-style: normal; font-size: 12px; color: var(--ok); }
+.lc-tip__row b { font: 800 16px var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.lc--focus ~ .lc-tip .lc-tip__row:not(.on) { opacity: .35; }
+
+/* Tracé progressif : le masque s'élargit de gauche à droite, puis les noms arrivent au bout des courbes. */
+html.motion .chart.rv:not(.in) .lc-clip { transform: scaleX(0); }
+html.motion .chart.rv.in .lc-clip { transform: scaleX(1); transition: transform 1.4s cubic-bezier(.45,.05,.25,1) .15s; }
+html.motion .chart.rv:not(.in) .lc-lbl { opacity: 0; }
+html.motion .chart.rv.in .lc-lbl { animation: lc-in .5s cubic-bezier(.2,.7,.2,1) 1.25s backwards; }
+@keyframes lc-in { from { opacity: 0; translate: -8px 0; } }
+
+/* Barres : remplissage depuis zéro, en cascade ; duels : depuis le milieu vers le gagnant. */
+html.motion .bar.rv:not(.in) .bar__track i { transform: skewX(-12deg) scaleX(0); }
+html.motion .bar.rv.in .bar__track i { transition: transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--d, 0ms) + 120ms); }
+.duel__bar i { transform-origin: left; }
+html.motion .duel.rv:not(.in) .duel__bar i { transform: scaleX(var(--s, 1)); }
+html.motion .duel.rv.in .duel__bar i { transition: transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--d, 0ms) + 120ms); }
+@media (max-width: 720px) {
+  .lc-tip { top: 6px; min-width: 0; width: 150px; padding: 5px 7px; }
+  .lc-tip > b { margin-bottom: 3px; font-size: 11px; letter-spacing: .04em; }
+  .lc-tip__row { grid-template-columns: 8px minmax(0, 1fr) auto 3ch; gap: 5px; padding: 0; font-size: 12px; }
+  .lc-tip__row i { width: 8px; height: 8px; }
+  .lc-tip__row b { font-size: 13px; }
+  .lc-tip__row em { font-size: 10px; }
+}
