@@ -273,6 +273,12 @@ export const CAR_PHOTOS = {
   "license": "CC BY-SA 4.0",
   "page": "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._87_Bearman_(1).jpg"
  },
+ "cadillac-2026": {
+  "src": "assets/cars/cadillac-2026.jpg",
+  "author": "Lukas Raich",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2026_Nr._77_Bottas_(1).jpg"
+ },
  "audi-2022": {
   "src": "assets/cars/audi-2022.jpg",
   "author": "Lukas Raich",
