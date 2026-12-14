@@ -95,17 +95,65 @@ async function jolpica(path) {
 
 export class ApiError extends Error {}
 
-// ---------- Saison (Jolpica) ----------
-// Chaque fonction prend la saison affichée, sauf si on en précise une ('current' pour les pronostics).
+// ---------- Saison ----------
+// Chaque fonction prend la saison affichée, sauf si on en précise une ('current' pour les pronostics et le direct).
+// Les résultats sont d'abord lus dans data/<année>.json, rafraîchi par GitHub Actions (voir scripts/snapshot.mjs).
+// Jolpica n'est appelé que si le fichier manque ou s'il lui manque une course déjà terminée.
+const yearOf = (s) => (s === 'current' ? SEASONS[0] : String(s));
+const doneAt = (date, time) => new Date(`${date}T${time || '12:00:00Z'}`).getTime() + 3 * 3600_000;
+
+// Le fichier est à jour si chaque course (et chaque sprint) terminée depuis plus de 3 h y a ses résultats.
+function upToDate(d) {
+  const now = Date.now();
+  return d.races.every((r) => (doneAt(r.date, r.time) > now || d.results[r.round]?.length)
+    && (!r.Sprint || doneAt(r.Sprint.date, r.Sprint.time) > now || d.sprint[r.round]?.length));
+}
+
+// Les résultats sont stockés avec les seuls identifiants pilote / écurie : on remet les objets complets.
+function hydrate(d) {
+  const drv = Object.fromEntries(d.drivers.map((x) => [x.driverId, x]));
+  const con = Object.fromEntries(d.constructors.map((x) => [x.constructorId, x]));
+  for (const s of d.ds?.DriverStandings || []) {
+    drv[s.Driver.driverId] ??= s.Driver;
+    for (const c of s.Constructors) con[c.constructorId] ??= c;
+  }
+  const fix = (m) => Object.fromEntries(Object.entries(m || {}).map(([round, rows]) => [round, rows.map(({ d: di, c: ci, ...r }) => ({
+    ...r, Driver: drv[di] || { driverId: di, familyName: di, givenName: '' }, Constructor: con[ci] || { constructorId: ci, name: ci },
+  }))]));
+  const byRound = Object.fromEntries(d.races.map((r) => [r.round, r]));
+  return { ...d, results: fix(d.results), quali: fix(d.quali), sprint: fix(d.sprint), byRound, drv, con };
+}
+
+const snaps = new Map();
+function snapshot(s) {
+  const y = yearOf(s);
+  if (!snaps.has(y)) {
+    snaps.set(y, fetch(`data/${y}.json`, { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d?.races && upToDate(d) ? hydrate(d) : null))
+      .catch(() => null));
+  }
+  return snaps.get(y);
+}
+
+const raceWith = (d, round, key, rows) => (rows?.length ? { ...d.byRound[round], [key]: rows } : null);
+const doneRounds = (d) => d.races.filter((r) => d.results[r.round]?.length);
+
 export async function schedule(s = season) {
+  const f = await snapshot(s);
+  if (f) return f.races;
   const d = await jolpica(`${s}.json`);
   return d.RaceTable.Races;
 }
 async function driverList(s) {
+  const f = await snapshot(s);
+  if (f) return f.ds;
   const d = await jolpica(`${s}/driverstandings.json`);
   return d.StandingsTable.StandingsLists[0] || null;
 }
 async function constructorList(s) {
+  const f = await snapshot(s);
+  if (f) return f.cs;
   const d = await jolpica(`${s}/constructorstandings.json`);
   return d.StandingsTable.StandingsLists[0] || null;
 }
@@ -118,49 +166,72 @@ export async function constructorStandings(s = season) {
   return { round: Number(list?.round || 0), rows: list?.ConstructorStandings || [] };
 }
 export async function raceResults(round, s = season) {
+  const f = await snapshot(s);
+  if (f) return raceWith(f, String(round), 'Results', f.results[round]);
   const d = await jolpica(`${s}/${round}/results.json`);
   return d.RaceTable.Races[0] || null;
 }
 export async function qualifying(round, s = season) {
+  const f = await snapshot(s);
+  if (f) return raceWith(f, String(round), 'QualifyingResults', f.quali[round]);
   const d = await jolpica(`${s}/${round}/qualifying.json`);
   return d.RaceTable.Races[0] || null;
 }
 export async function sprint(round, s = season) {
+  const f = await snapshot(s);
+  if (f) return raceWith(f, String(round), 'SprintResults', f.sprint[round]);
   const d = await jolpica(`${s}/${round}/sprint.json`);
   return d.RaceTable.Races[0] || null;
 }
 export async function lastRace(s = season) {
+  const f = await snapshot(s);
+  if (f) {
+    const r = doneRounds(f).at(-1);
+    return r ? raceWith(f, r.round, 'Results', f.results[r.round]) : null;
+  }
   const d = await jolpica(`${s}/last/results.json`);
   return d.RaceTable.Races[0] || null;
 }
-// Le vainqueur de chaque course déjà disputée, en une seule requête.
+// Le vainqueur de chaque course déjà disputée.
 export async function winners(s = season) {
+  const f = await snapshot(s);
+  if (f) return doneRounds(f).map((r) => ({ ...r, Results: f.results[r.round].slice(0, 1) }));
   const d = await jolpica(`${s}/results/1.json?limit=100`);
   return d.RaceTable.Races;
 }
 export async function drivers(s = season) {
+  const f = await snapshot(s);
+  if (f) return f.drivers;
   const d = await jolpica(`${s}/drivers.json?limit=100`);
   return d.DriverTable.Drivers;
 }
 export async function constructors(s = season) {
+  const f = await snapshot(s);
+  if (f) return f.constructors;
   const d = await jolpica(`${s}/constructors.json?limit=100`);
   return d.ConstructorTable.Constructors;
 }
 export async function circuits(s = season) {
+  const f = await snapshot(s);
+  if (f) return f.races.map((r) => r.Circuit);
   const d = await jolpica(`${s}/circuits.json?limit=100`);
   return d.CircuitTable.Circuits;
 }
 export async function driverResults(id, s = season) {
+  const f = await snapshot(s);
+  if (f) return doneRounds(f).map((r) => ({ ...r, Results: f.results[r.round].filter((x) => x.Driver.driverId === id) })).filter((r) => r.Results.length);
   const d = await jolpica(`${s}/drivers/${encodeURIComponent(id)}/results.json?limit=100`);
   return d.RaceTable.Races;
 }
 export async function constructorResults(id, s = season) {
+  const f = await snapshot(s);
+  if (f) return doneRounds(f).map((r) => ({ ...r, Results: f.results[r.round].filter((x) => x.Constructor.constructorId === id) })).filter((r) => r.Results.length);
   const d = await jolpica(`${s}/constructors/${encodeURIComponent(id)}/results.json?limit=100`);
   return d.RaceTable.Races;
 }
 
 // Tous les résultats d'une saison, regroupés par manche (page Statistiques).
-// Jolpica renvoie au plus 100 lignes par requête : on lit les pages l'une après l'autre.
+// Sans fichier à jour, on lit Jolpica page par page (100 lignes au plus par requête).
 async function allRows(s, kind, key) {
   const byRound = {};
   for (let offset = 0, total = 1; offset < total; offset += 100) {
@@ -184,6 +255,8 @@ const seasons = new Map();
 export function seasonData(s = season) {
   if (!seasons.has(s)) {
     const p = (async () => {
+      const f = await snapshot(s);
+      if (f) return f;
       const races = await schedule(s);
       const ds = await driverList(s);
       const cs = await constructorList(s);

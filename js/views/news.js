@@ -28,7 +28,7 @@ export async function render() {
       ${cats.map((c) => `<button data-cat="${esc(c)}" aria-selected="false"><span>${esc(c)}</span></button>`).join('')}
     </div>
     <div class="news-list">${items.map(newsCard).join('') || empty('Aucune actualité pour le moment.')}</div>
-    <p class="note">Les pages de ce site ne peuvent pas lire d'autres sites en direct : les actualités sont rassemblées à la date indiquée, avec un lien vers chaque source.</p>
+    <p class="note">Les actualités sont rassemblées automatiquement plusieurs fois par jour à partir de Motorsport.com. Chaque titre renvoie à l'article complet sur le site d'origine.</p>
   </div>`;
 }
 

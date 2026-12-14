@@ -7,7 +7,7 @@ export const title = () => 'Cookies';
 const ROWS = [
   ['Session de connexion', 'Le dernier virage (Supabase)', 'Te garder connecté à ton compte', 'Jusqu\'à la déconnexion', 'Nécessaire, sans consentement'],
   ['Copie des résultats', 'Le dernier virage', 'Charger les pages plus vite', '10 minutes, effacée à la fermeture de l\'onglet', 'Nécessaire, sans consentement'],
-  ['Photos des voitures', 'Le dernier virage', 'Ne pas rechercher les photos à chaque visite', '7 jours', 'Nécessaire, sans consentement'],
+  ['Saison choisie', 'Le dernier virage', 'Afficher la saison que tu as choisie à ta prochaine visite', 'Jusqu\'à ce que tu changes de saison', 'Nécessaire, sans consentement'],
   ['Choix de consentement', 'Google', 'Retenir ton accord ou ton refus pour la publicité', '13 mois maximum', 'Nécessaire, sans consentement'],
   ['Publicité', 'Google AdSense et ses partenaires', 'Afficher des publicités, les mesurer et, si tu l\'acceptes, les personnaliser', '13 mois maximum', 'Seulement avec ton accord'],
 ];

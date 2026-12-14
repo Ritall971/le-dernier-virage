@@ -1,38 +1,539 @@
 {
   "updated": "2026-12-14",
   "items": [
-    { "date": "2026-12-14", "cat": "Paddock", "title": "Leclerc s'inquiète d'un calendrier toujours plus long",
+    {
+      "date": "2026-12-14",
+      "cat": "Paddock",
+      "title": "Leclerc s'inquiète d'un calendrier toujours plus long",
       "text": "Charles Leclerc met en garde contre l'allongement du calendrier, alors que de plus en plus de pays veulent accueillir un Grand Prix.",
-      "source": "Motorsport Week", "url": "https://motorsportweek.com/2026/12/14/charles-leclerc-raises-concerns-over-expanding-f1-calendar" },
-    { "date": "2026-12-12", "cat": "Paddock", "title": "Hamilton : « Avec leur moteur, on aurait gagné le titre »",
+      "source": "Motorsport Week",
+      "url": "https://motorsportweek.com/2026/12/14/charles-leclerc-raises-concerns-over-expanding-f1-calendar"
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Écuries",
+      "title": "Ferrari annonce la démission de Frédéric Vasseur",
+      "text": "Ferrari a annoncé lundi matin avoir accepté la démission de Frédéric Vasseur et va maintenant chercher un successeur au Français.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/ferrari-annonce-demission-frederic-vasseur/10882694/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Course",
+      "title": "Connaissez-vous l'histoire du trophée de champion du monde de F1 ?",
+      "text": "Remporter un titre de champion du monde de Formule 1, c'est entrer dans l'histoire.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/histoire-trophee-champion-du-monde-pilotes-constructeurs-f1/10882671/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Paddock",
+      "title": "Hamilton veut plus de puissance en 2027... mais Ferrari doit progresser partout",
+      "text": "Cet article est issu du contenu réservé aux abonnés d'Autosport et vous est offert.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/hamilton-veut-plus-puissance-2027-mais-ferrari-doit-progresser-partout/10882374/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Paddock",
+      "title": "Aston Martin rompt son partenariat controversé avec un fabricant de drones pour Israël",
+      "text": "L'écurie de Formule 1 Aston Martin a mis fin à son partenariat controversé avec Ondas, entreprise américaine travaillant pour l'armée, après les réactions provoquées par la fourniture de drones militaires à Israël.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/aston-martin-rompt-partenariat-controverse-ondas-drones-militaires-israel/10882655/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Écuries",
+      "title": "Ce qui compte encore plus qu'un nouveau directeur d'équipe pour Aston Martin et Stroll",
+      "text": "Cet article est issu du contenu réservé aux abonnés d'Autosport et vous est offert.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/element-plus-important-que-directeur-equipe-aston-martin/10882375/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Paddock",
+      "title": "L'aileron rotatif 2027 a convaincu Haas plus vite que prévu",
+      "text": "La dixième place d'Oliver Bearman à Abu Dhabi a permis à Haas de terminer sa saison 2026 sur une note positive, tout en contenant Audi dans la lutte pour la septième place du championnat constructeurs.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/aileron-rotatif-haas-2027-plus-vite-que-prevu/10882505/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Paddock",
+      "title": "\"Ça fait peur pour l'an prochain\" : Villeneuve prévient les adversaires de Verstappen",
+      "text": "Champion du monde de Formule 1 en 1997, Jacques Villeneuve estime que la fin de saison 2026 de Max Verstappen a de quoi inquiéter le reste du plateau pour l'année prochaine.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/villeneuve-previent-les-adversaires-de-verstappen-ca-fait-peur-pour-lan-prochain/10882510/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Règlement",
+      "title": "Retour des V8 : ce que l'annonce du cadre réglementaire n'a pas dit",
+      "text": "Avant la cérémonie de remise des prix de la FIA à Shanghai, le retour des moteurs V8 en Formule 1 a été officiellement ratifié par le Conseil mondial du Sport automobile.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/retour-v8-ce-que-annonce-cadre-reglementaire-na-pas-dit/10882554/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Course",
+      "title": "Red Bull assume sa part de responsabilité dans les résultats d'Isack Hadjar",
+      "text": "À regarder les résultats d'Isack Hadjar depuis la trêve estivale, le bilan tient en deux podiums et une seule autre arrivée dans le top 5.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-assume-responsabilite-resultats-hadjar/10882286/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-13",
+      "cat": "Paddock",
+      "title": "Pourquoi Hamilton n'imite pas Verstappen et Alonso pour courir ailleurs qu'en F1",
+      "text": "La saison de Formule 1 est particulièrement longue, trop aux yeux de nombreux pilotes, mais cela n'empêche pas certains d'aller voir ailleurs quand ils le peuvent.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/pourquoi-hamilton-imite-pas-alonso-verstappen-rouler-ailleurs/10882232/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-12",
+      "cat": "Paddock",
+      "title": "Hamilton : « Avec leur moteur, on aurait gagné le titre »",
       "text": "Lewis Hamilton estime que Ferrari aurait été championne en 2026 avec le groupe propulseur des écuries de tête.",
-      "source": "Motorsport Week", "url": "https://motorsportweek.com/2026/12/12/lewis-hamilton-makes-bold-ferrari-f1-claim" },
-    { "date": "2026-12-10", "cat": "Écuries", "title": "Jonathan Wheatley nommé directeur d'Aston Martin",
+      "source": "Motorsport Week",
+      "url": "https://motorsportweek.com/2026/12/12/lewis-hamilton-makes-bold-ferrari-f1-claim"
+    },
+    {
+      "date": "2026-12-12",
+      "cat": "Règlement",
+      "title": "Antonelli a reçu son trophée, Wolff taquine Ben Sulayem",
+      "text": "Toto Wolff, devait recevoir un trophée lors de la cérémonie de remise des prix de la FIA, à Shanghai.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/antonelli-trophee-gala-fia-wolff-ben-sulayem/10882501/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-12",
+      "cat": "Règlement",
+      "title": "McLaren soulève deux questions après le rejet de son droit de révision",
+      "text": "McLaren a pris acte du rejet, par la FIA, de son droit de révision concernant les cinq secondes de pénalité infligées à Lando Norris au Grand Prix d'Abu Dhabi.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-souleve-deux-questions-rejet-demande-penalite-norris/10882484/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-12",
+      "cat": "Règlement",
+      "title": "Pénalité de Norris à Abu Dhabi : la demande de McLaren rejetée",
+      "text": "McLaren a échoué dans sa tentative de faire annuler la pénalité de cinq secondes infligée à Lando Norris lors du Grand Prix d'Abu Dhabi, ce qui permet à Red Bull de conserver la troisième place du championnat des…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/penalite-norris-demande-mclaren-rejetee-abu-dhabi/10882393/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-12",
+      "cat": "Paddock",
+      "title": "Hamilton : Ferrari aurait remporté le titre avec un meilleur moteur",
+      "text": "Lewis Hamilton estime que Ferrari aurait remporté le titre mondial cette année avec une unité de puissance comparable à celle de Mercedes.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/lewis-hamilton-ferrari-aurait-remporte-titre-2026-avec-meilleur-moteur/10882097/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "cat": "Paddock",
+      "title": "Colton Herta renonce à la F1 : \"La porte est fermée\"",
+      "text": "Après une saison 2026 passée avec la Formule 1 en ligne de mire, Colton Herta tourne la page et repart de zéro avec la Chevrolet Menards n°22 de Team Penske, quatrième voiture engagée par l'équipe aux 500 Miles…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/indycar/news/colton-herta-renonce-reve-f1-porte-fermee/10882352/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "cat": "Course",
+      "title": "Red Bull doit corriger un sérieux problème de \"dégradation\" cet hiver",
+      "text": "Quand Max Verstappen a expliqué, après les qualifications du Grand Prix d'Italie en septembre, que sa voiture lui donnait l'impression d'être \"faite en papier\", il cherchait à décrire un problème technique qui…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-serieux-probleme-degradation-corriger/10882096/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "cat": "Transferts",
+      "title": "Les trois facteurs qui ont privé Antonelli de la victoire à Abu Dhabi",
+      "text": "Kimi Antonelli aurait-il pu signer une 11e victoire en Grand Prix dans sa saison 2026, achevée par un titre mondial en Formule 1 ?",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/trois-facteurs-prive-antonelli-victoire-abu-dhabi/10882207/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "cat": "Règlement",
+      "title": "McLaren \"mise tout\" sur le V8 Mercedes en 2030",
+      "text": "Zak Brown se dit confiant dans la capacité de son équipe à conserver son moteur Mercedes en 2030, alors que la marque allemande devra délaisser au moins une écurie cliente.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-mise-tout-moteur-v8-mercedes-2030/10882157/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "cat": "Transferts",
+      "title": "Critiqué à Abu Dhabi, Hadjar résout pourtant l'équation du second baquet Red Bull",
+      "text": "Cet article est issu du contenu réservé aux abonnés d'Autosport et vous est offert.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/hadjar-resout-equation-second-baquet-red-bull/10881823/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "cat": "Paddock",
+      "title": "Pourquoi Alonso veut croire à un rebond d'Aston Martin en 2027",
+      "text": "Quand Fernando Alonso est descendu de son AMR26 à Abu Dhabi, après sa 16e place, il n'a affiché ni soulagement ni satisfaction d'avoir au moins vu le drapeau à damier.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/pourquoi-fernando-alonso-croire-rebond-aston-martin-2027/10881829/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Écuries",
+      "title": "Jonathan Wheatley nommé directeur d'Aston Martin",
       "text": "L'ancien patron de l'équipe Audi prend la direction d'Aston Martin le 1er janvier 2027. Adrian Newey, qui assurait l'intérim, se concentre sur le développement des voitures, et Enrico Cardile devient directeur général chargé de la performance et de la technique. L'écurie a fini 10e sur 11 en 2026 avec 7 points.",
-      "source": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV" },
-    { "date": "2026-12-10", "cat": "Règlement", "title": "Le Conseil mondial de la FIA valide les changements pour 2027",
+      "source": "Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Règlement",
+      "title": "Le Conseil mondial de la FIA valide les changements pour 2027",
       "text": "Lors de sa dernière réunion de l'année, le Conseil mondial du sport automobile a approuvé une série d'amendements sportifs, techniques, financiers et opérationnels au règlement 2027, et confirmé une nouvelle ère de moteurs V8 en Formule 1.",
-      "source": "FIA", "url": "https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council" },
-    { "date": "2026-12-08", "approx": "Décembre 2026", "cat": "Course", "title": "Hadjar le plus rapide des essais d'après-saison à Abu Dhabi",
+      "source": "FIA",
+      "url": "https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council"
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Écuries",
+      "title": "Jonathan Wheatley est le nouveau patron d'Aston Martin F1",
+      "text": "La rumeur circulait dans le paddock depuis très longtemps, mais c'est enfin officiel depuis jeudi : Jonathan Wheatley est le nouveau directeur d'équipe d'Aston Martin.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/jonathan-wheatley-nouveau-patron-aston-martin/10882047/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Transferts",
+      "title": "Pérez quittera la F1 en 2029 : \"C'est mon dernier contrat\"",
+      "text": "À contre-courant des pilotes qui cherchent à prolonger leur carrière jusqu'à la quarantaine, Sergio Pérez ne compte pas rester en Formule 1 au-delà de son contrat actuel chez Cadillac.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/sergio-perez-dernier-contrat-fin-cadillac-2029/10881942/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Règlement",
+      "title": "Le retour des V8 en Formule 1 pour 2030 est entériné",
+      "text": "Le dernier obstacle théorique au retour des moteurs V8 en Formule 1 a été levé.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/retour-moteur-v8-2030-enterine/10881991/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Paddock",
+      "title": "Vasseur trouve \"assez évident\" de savoir où Ferrari doit progresser pour 2027",
+      "text": "Fred Vasseur a jugé \"assez évident\", pour Ferrari, de cibler ses points faibles en vue de la saison 2027, la transition étant beaucoup plus simple qu'en 2026.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/vasseur-assez-evident-savoir-ou-ferrari-doit-progresser-2027/10881824/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-10",
+      "cat": "Paddock",
+      "title": "\"Arrête de me dire des conneries\" : les échanges radio de Piastri à Abu Dhabi",
+      "text": "Deuxième du Grand Prix d'Abu Dhabi le week-end dernier, Oscar Piastri a égalé son meilleur résultat de la saison 2026, lui qui avait déjà fini deuxième au Japon.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/echanges-radio-piastri-mclaren-abu-dhabi-2026/10881904/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "cat": "Règlement",
+      "title": "Pénalité de Norris : la FIA fixe une date pour étudier la demande de McLaren",
+      "text": "La FIA a confirmé avoir reçu la demande de droit de révision déposée par McLaren concernant la pénalité de cinq secondes infligée à Lando Norris au Grand Prix d'Abu Dhabi.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/fia-fixe-date-examen-contestation-mclaren-abu-dhabi/10881850/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "cat": "Calendrier",
+      "title": "Max Verstappen dévoile sa livrée pour les 24 Heures de Daytona",
+      "text": "Max Verstappen a dévoilé la livrée qui habillera sa Mercedes-AMG GT3 aux 24 Heures de Daytona 2027.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/imsa/news/max-verstappen-devoile-livree-24h-daytona-2027/10881835/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "cat": "Paddock",
+      "title": "Russell encouragé par sa forme de fin de saison malgré des résultats mitigés",
+      "text": "George Russell estime que les progrès réalisés lors des \"cinq derniers Grands Prix\" d'une saison 2026 de Formule 1 très difficile ont été éclipsés par le resserrement de la hiérarchie.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/george-russell-encourage-forme-fin-saison-2026/10881763/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "cat": "Course",
+      "title": "F1 2027 : tous les horaires des Grands Prix et des sprints",
+      "text": "Les horaires de départ de la saison 2027 de Formule 1 ont été dévoilés, alors que la discipline se prépare à organiser pour la première fois un championnat comportant 10 courses sprint.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/f1-2027-horaires-tous-les-grands-prix/10881764/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "cat": "Paddock",
+      "title": "À Abu Dhabi, Hamilton a eu la preuve qu'il peut lutter proprement avec Leclerc",
+      "text": "Lewis Hamilton estime que le Grand Prix d'Abu Dhabi a clairement montré qu'il pouvait se battre loyalement avec son coéquipier chez Ferrari, Charles Leclerc, malgré plusieurs incidents survenus en 2026.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/hamilton-gp-abu-dhabi-montre-lutter-proprement-leclerc-ferrari/10881644/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "approx": "Décembre 2026",
+      "cat": "Course",
+      "title": "Hadjar le plus rapide des essais d'après-saison à Abu Dhabi",
       "text": "Isack Hadjar (Red Bull) a signé le meilleur temps des essais d'après-saison à Yas Marina, une séance perturbée par des arrêts pour les deux pilotes Ferrari.",
-      "source": "RacingNews365", "url": "https://racingnews365.com/" },
-    { "date": "2026-12-07", "approx": "Décembre 2026", "cat": "Course", "title": "Pénalité maintenue pour Norris à Abu Dhabi",
+      "source": "RacingNews365",
+      "url": "https://racingnews365.com/"
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Règlement",
+      "title": "McLaren demande la révision de la pénalité de Norris à Abu Dhabi",
+      "text": "McLaren a officiellement demandé un droit de révision de la décision des commissaires d'infliger cinq secondes de pénalité à Lando Norris au Grand Prix d'Abu Dhabi.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-demande-revision-penalite-norris-abu-dhabi/10881652/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Paddock",
+      "title": "Liam Lawson participera à la Race of Champions 2027",
+      "text": "Liam Lawson participera à la Race of Champions 2027, organisée dans son pays, en Nouvelle-Zélande, au Hnry Stadium de Wellington, en janvier.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/liam-lawson-race-of-champions-2027/10881643/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Paddock",
+      "title": "La courte réponse de Marko à Hamilton après ses critiques à Abu Dhabi",
+      "text": "Lewis Hamilton et Helmut Marko ne partiront décidément pas en vacances ensemble.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/courte-reponse-helmut-marko-lewis-hamilton-abu-dhabi/10881613/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Écuries",
+      "title": "Red Bull juge évidente la pénalité de Norris à Abu Dhabi",
+      "text": "Le patron de Red Bull, Laurent Mekies, estime que la pénalité controversée de cinq secondes infligée à Lando Norris au Grand Prix d'Abu Dhabi de Formule 1 était une évidence.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-juge-evidente-penalite-lando-norris-gp-abu-dhabi/10881518/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Paddock",
+      "title": "Hadjar domine les essais d'Abu Dhabi, des soucis moteur chez Ferrari",
+      "text": "Même si la saison 2026 de Formule 1 s'est officiellement achevée dimanche soir, les écuries ont eu droit à une journée de roulage supplémentaire sur le circuit de Yas Marina.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/hadjar-domine-essais-abu-dhabi-ferrari-soucis-moteur/10881561/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Course",
+      "title": "Pourquoi Lambiase s'est excusé auprès de Verstappen avant leur dernière course",
+      "text": "Juste après le Grand Prix d'Abu Dhabi, dernière course en Formule 1 pour l'un des duos pilote-ingénieur de course les plus victorieux de ces dernières décennies, Max Verstappen a eu le sourire : \"J'ai gagné la…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/pourquoi-gianpiero-lambiase-excuse-max-verstappen-avant-derniere-course/10881471/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Règlement",
+      "title": "McLaren remanie son programme junior et s'éloigne de la F2",
+      "text": "McLaren a annoncé une refonte de son programme de jeunes pilotes pour 2027, avec une attention désormais portée sur des profils situés plus bas dans la filière monoplace de la FIA.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-remanie-programme-junior-2027/10881515/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Paddock",
+      "title": "Vasseur admet que Ferrari n'a pas assez misé sur le moteur 2026",
+      "text": "L'heure est au bilan en cette fin de saison.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/vasseur-admet-ferrari-pas-mise-assez-moteur-2026/10881456/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Transferts",
+      "title": "Sho Tsuboi rejoint la F2 avec le soutien de Toyota et Haas",
+      "text": "Pilote officiel Toyota et champion de Super Formula, Sho Tsuboi disputera la saison prochaine en Formule 2 avec Prema Racing.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/fia-f2/news/sho-tsuboi-rejoint-f2-2027/10881449/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Course",
+      "title": "Que cachait l'arrêt tardif de McLaren, et a-t-il vraiment coûté la victoire à Piastri ?",
+      "text": "Avec trois podiums consécutifs, Oscar Piastri a terminé la saison 2026 sur une bonne dynamique.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/pourquoi-arret-tardif-mclaren-a-t-il-coute-victoire-piastri/10881338/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-08",
+      "cat": "Paddock",
+      "title": "Audi prépare un nouveau moteur pour 2028 avant de viser le titre en 2030",
+      "text": "Mattia Binotto a révélé qu'Audi travaillait à la conception d'un nouveau moteur pour la saison 2028 de Formule 1, avec l'objectif de jouer le titre en 2030.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/audi-prepare-nouveau-moteur-2028-viser-titre-2030/10881254/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "approx": "Décembre 2026",
+      "cat": "Course",
+      "title": "Pénalité maintenue pour Norris à Abu Dhabi",
       "text": "La demande de révision déposée par McLaren a été rejetée : la pénalité infligée à Lando Norris lors du dernier Grand Prix reste valable.",
-      "source": "RacingNews365", "url": "https://racingnews365.com/" },
-    { "date": "2026-12-06", "cat": "Course", "title": "Antonelli champion du monde, Mercedes réalise le doublé",
+      "source": "RacingNews365",
+      "url": "https://racingnews365.com/"
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "Qui sera en piste aux essais d'Abu Dhabi ?",
+      "text": "La Formule 1 a peut-être refermé sa saison 2026 en compétition, mais les écuries et les pilotes restent à Abu Dhabi pour une dernière journée d'essais.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/qui-pilotes-ecuries-participe-essais-abu-dhabi-2026/10881343/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "Alonso : l'Aston Martin était \"à la limite du dangereux\" en 2026",
+      "text": "Fernando Alonso estime que l'Aston Martin AMR26 était cette année \"à la limite du dangereux\".",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/fernando-alonso-aston-martin-limite-dangereux-2026/10881278/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "\"Je vais couper la radio\" : Ce que révèlent les échanges chez Ferrari à Abu Dhabi",
+      "text": "Pour Lewis Hamilton, la stratégie de Ferrari au Grand Prix d'Abu Dhabi, où il a finalement pris la sixième place avec 1\"2 d'avance sur Charles Leclerc, a été \"une bonne expérience du point de vue de l'équipe\".",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/echanges-radio-ferrari-hamilton-leclerc-abu-dhabi/10881311/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "Verstappen: \"Je ne touche plus à cette voiture, sauf peut-être pour la nettoyer\"",
+      "text": "Le Grand Prix d'Abu Dhabi a clôturé une saison de Formule 1 riche en événements.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/max-verstappen-touche-plus-voiture-2026-sauf-nettoyer/10881221/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "Sainz étonné de voir des pilotes zapper les essais Pirelli à Abu Dhabi",
+      "text": "Le pilote Williams Carlos Sainz a été surpris d'apprendre que plusieurs pilotes du milieu de grille allaient faire l'impasse sur les essais Pirelli prévus mardi à Abu Dhabi.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/sainz-etonne-pilotes-zapper-essais-pirelli-abu-dhabi/10881196/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "Mike Krack quitte Aston Martin avant un remaniement attendu",
+      "text": "C'était attendu depuis un moment, c'est désormais officiel après le dernier Grand Prix de la saison 2026 de Formule 1 : Mike Krack quitte Aston Martin.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mike-krack-quitte-aston-martin-remaniement-attendu/10881246/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-07",
+      "cat": "Paddock",
+      "title": "Les tops et les flops d'un Grand Prix d'Abu Dhabi captivant",
+      "text": "Même si les principaux honneurs de la Formule 1 2026 avaient déjà été attribués, le Grand Prix d'Abu Dhabi a peut-être offert la plus belle édition jamais vue à Yas Marina, pour conclure en beauté une éprouvante…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/top-flops-grand-prix-abu-dhabi-2026-captivant/10881129/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-06",
+      "cat": "Course",
+      "title": "Antonelli champion du monde, Mercedes réalise le doublé",
       "text": "Andrea Kimi Antonelli remporte le titre pilotes 2026 avec 442 points et 10 victoires, devant Max Verstappen. Mercedes décroche aussi le titre constructeurs. Verstappen gagne le Grand Prix d'Abu Dhabi, dernière manche de la saison, devant Piastri et Antonelli.",
-      "source": "Résultats Jolpica F1", "url": "https://github.com/jolpica/jolpica-f1" },
-    { "date": "2026-11-26", "cat": "Transferts", "title": "Bearman prolongé chez Haas : la grille 2027 est complète",
+      "source": "Résultats Jolpica F1",
+      "url": "https://github.com/jolpica/jolpica-f1"
+    },
+    {
+      "date": "2026-12-06",
+      "cat": "Règlement",
+      "title": "En \"désaccord\" avec les commissaires, McLaren pourrait contester la pénalité de Norris",
+      "text": "Malgré la victoire impressionnante de Max Verstappen à Abu Dhabi, McLaren pensait avoir fait le nécessaire pour décrocher la troisième place du championnat constructeurs.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-envisage-droit-revision-penalite-norris-abu-dhabi/10881142/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-06",
+      "cat": "Règlement",
+      "title": "Norris pénalisé, McLaren perd la troisième place du championnat",
+      "text": "Lando Norris a reçu cinq secondes de pénalité après le Grand Prix d'Abu Dhabi.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/norris-penalise-mclaren-perd-troisieme-place-championnat-2026/10881107/",
+      "auto": true
+    },
+    {
+      "date": "2026-11-26",
+      "cat": "Transferts",
+      "title": "Bearman prolongé chez Haas : la grille 2027 est complète",
       "text": "Haas confirme Oliver Bearman pour 2027 après de longues discussions avec Ferrari. Il fera équipe avec le rookie brésilien Rafael Câmara, qui remplace Esteban Ocon. Toutes les places de la grille 2027 sont désormais attribuées.",
-      "source": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/bearman-to-continue-with-haas-for-2027-as-he-completes-next-years-grid.dRq9fWh9OGjhXuShgGnqE" },
-    { "date": "2026-11-25", "approx": "Novembre 2026", "cat": "Transferts", "title": "Grille 2027 : une seule nouvelle tête",
+      "source": "Formula1.com",
+      "url": "https://www.formula1.com/en/latest/article/bearman-to-continue-with-haas-for-2027-as-he-completes-next-years-grid.dRq9fWh9OGjhXuShgGnqE"
+    },
+    {
+      "date": "2026-11-25",
+      "approx": "Novembre 2026",
+      "cat": "Transferts",
+      "title": "Grille 2027 : une seule nouvelle tête",
       "text": "Mercedes (Antonelli, Russell), Red Bull (Verstappen, Hadjar), McLaren (Norris, Piastri), Ferrari (Leclerc, Hamilton), Aston Martin (Alonso, Stroll), Racing Bulls (Lawson, Lindblad), Alpine (Gasly, Colapinto), Williams (Albon, Sainz), Audi (Hülkenberg, Bortoleto) et Cadillac (Pérez, Bottas) gardent leurs pilotes. Le seul changement est l'arrivée de Câmara chez Haas. Leclerc est lié à Ferrari jusqu'en 2028 au moins.",
-      "source": "ESPN", "url": "https://www.espn.com/f1/story/_/id/49515865/f1-2027-driver-lineups-lewis-hamilton-max-verstappen-seat-contract" },
-    { "date": "2026-11-01", "approx": "Automne 2026", "cat": "Calendrier", "title": "La saison 2027 sera lancée à Milan le 18 février",
+      "source": "ESPN",
+      "url": "https://www.espn.com/f1/story/_/id/49515865/f1-2027-driver-lineups-lewis-hamilton-max-verstappen-seat-contract"
+    },
+    {
+      "date": "2026-11-01",
+      "approx": "Automne 2026",
+      "cat": "Calendrier",
+      "title": "La saison 2027 sera lancée à Milan le 18 février",
       "text": "Après Londres en 2025, la F1 organise « F1 The Show » à l'Unipol Dome de Milan, au cœur d'un festival du 18 au 20 février 2027. Les 22 pilotes et les 11 directeurs d'équipe seront sur scène ; Ferrari y dévoilerait sa livrée 2027.",
-      "source": "GPFans", "url": "https://www.gpfans.com/en/f1-news/1093976/f1-2027-launch-event-milan-dates-tickets/" },
-    { "date": "2026-11-01", "approx": "Automne 2026", "cat": "Calendrier", "title": "Le Grand Prix de Miami fixé du 30 avril au 2 mai 2027",
-      "text": "Le circuit de Miami accueillera la F1 du 30 avril au 2 mai 2027.",
-      "source": "Motorsport Week", "url": "https://motorsportweek.com/" }
+      "source": "GPFans",
+      "url": "https://www.gpfans.com/en/f1-news/1093976/f1-2027-launch-event-milan-dates-tickets/"
+    }
   ]
 }

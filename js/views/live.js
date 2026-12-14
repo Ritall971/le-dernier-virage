@@ -1,7 +1,7 @@
 // Direct : tour de classement, écarts, drapeau et messages de la direction de course (OpenF1).
 import * as api from '../api.js';
 import { CONFIG } from '../config.js';
-import { esc, fmtTime, fmtLong, lapTime, gap, country } from '../fmt.js';
+import { esc, fmtTime, fmtLong, lapTime, gap, country, countdown, raceName } from '../fmt.js';
 import { teamColor } from '../teams.js';
 import { kerb, sectionHead, empty } from '../ui.js';
 import { currentSession, nextRace, nextSession } from '../season.js';
@@ -24,6 +24,8 @@ export async function render() {
   state = { session: null, drivers: {}, locked: false, error: '' };
   const races = await api.schedule('current'); // le direct suit toujours la saison en cours
   const cur = currentSession(races);
+  // Hors session, inutile d'interroger OpenF1 (limité en gratuit) : prochaine session et dernier résultat officiel.
+  if (!cur) return idle(races);
 
   try {
     const [s] = await api.openf1('sessions?session_key=latest');
@@ -72,6 +74,40 @@ export async function render() {
       ${sectionHead('Direction de course')}
       <div class="rc-list" id="rc"></div>
     </section>
+  </div>`;
+}
+
+async function idle(races) {
+  const next = nextRace(races);
+  const ns = next ? nextSession(next) : null;
+  const last = await api.lastRace('current').catch(() => null);
+  // Les fiches de course et de pilote suivent la saison choisie : on ne les lie que sur la saison en cours.
+  const links = api.isLatest();
+  return `
+  <section class="hero">
+    <div class="wrap hero__inner">
+      <div>
+        <div class="eyebrow">Direct</div>
+        <h1>${ns ? 'Pas de session <em>en cours</em>' : 'La saison est <em>terminée</em>'}</h1>
+      </div>
+      <div class="hero__side">
+        ${ns ? `<small>${esc(ns.label)} · ${esc(raceName(next.raceName))}</small>
+        <div class="countdown" data-countdown="${ns.start.toISOString()}">${countdown(ns.start)}</div>
+        <small>${esc(fmtLong(ns.start))} à ${esc(fmtTime(ns.start))}</small>`
+        : '<small>Le direct reprendra avec les premiers essais de la saison prochaine.</small>'}
+      </div>
+    </div>
+    ${kerb()}
+  </section>
+  <div class="wrap section">
+    ${last ? `${sectionHead(`Dernier résultat : ${raceName(last.raceName)}`, ...(links ? [`#/course/${last.round}`, 'Résultat complet'] : []))}
+    <div class="rows">${last.Results.slice(0, 10).map((r) => `<${links ? `a href="#/pilotes/${esc(r.Driver.driverId)}"` : 'div'} class="row" style="--c:${teamColor(r.Constructor.constructorId)}">
+      <div class="row__pos">${esc(r.position)}</div>
+      <div class="row__name">${esc(r.Driver.familyName)}<span>${esc(r.Constructor.name)}</span></div>
+      <div class="row__extra">${esc(r.Time?.time || r.status)}</div>
+      <div class="row__pts">+${esc(r.points)}</div>
+    </${links ? 'a' : 'div'}>`).join('')}</div>` : empty('Aucun résultat pour le moment.')}
+    <p class="note">Pendant chaque session, cette page affiche le classement et les messages de la direction de course.</p>
   </div>`;
 }
 
@@ -150,7 +186,12 @@ async function refresh(el) {
 }
 
 export function mount(el) {
-  if (!state?.session) return null;
+  if (!state?.session) {
+    const timer = setInterval(() => {
+      for (const n of el.querySelectorAll('[data-countdown]')) n.textContent = countdown(new Date(n.dataset.countdown));
+    }, 30_000);
+    return () => clearInterval(timer);
+  }
   let stopped = false;
   let timer = null;
   const tick = async () => {
@@ -162,6 +203,9 @@ export function mount(el) {
       }
       const m = el.querySelector('#live-meta');
       if (m) m.innerHTML = `<span class="chip">${esc(e.message)}</span>`;
+      // Sans aucune position reçue, on remplace « Chargement des positions… » par le message.
+      const t = el.querySelector('#tower');
+      if (t?.querySelector('.loading')) t.innerHTML = empty(e.message);
     }
     const live = new Date() < new Date(state.session.date_end);
     if (!stopped && live) timer = setTimeout(tick, CONFIG.liveRefreshSeconds * 1000);
