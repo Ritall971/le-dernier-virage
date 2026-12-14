@@ -66,6 +66,11 @@ async function render() {
     if (a.dataset.nav === section) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
+  // Le bouton « Plateau » est souligné quand on est sur l'une de ses pages.
+  for (const g of nav.querySelectorAll('.nav-group')) {
+    g.classList.toggle('current', Boolean(g.querySelector('[aria-current]')));
+    closeGroup(g);
+  }
   nav.classList.remove('open');
   menuBtn.setAttribute('aria-expanded', 'false');
 
@@ -100,6 +105,26 @@ function errorBox(title, msg, retry = false) {
 menuBtn.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
+});
+
+// Sous-menu « Plateau » : s'ouvre au survol (CSS), au clic et au clavier ; Échap ou un clic ailleurs le referme.
+function closeGroup(g) {
+  g.classList.remove('open');
+  g.querySelector('.nav-group__btn').setAttribute('aria-expanded', 'false');
+}
+nav.addEventListener('click', (e) => {
+  const btn = e.target.closest('.nav-group__btn');
+  if (!btn) return;
+  const g = btn.parentElement;
+  const open = g.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => {
+  for (const g of nav.querySelectorAll('.nav-group.open')) if (!g.contains(e.target)) closeGroup(g);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  for (const g of nav.querySelectorAll('.nav-group.open')) { closeGroup(g); g.querySelector('.nav-group__btn').focus(); }
 });
 
 window.addEventListener('demo-mode', () => { document.getElementById('demo-banner').hidden = false; });

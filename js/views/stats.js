@@ -19,8 +19,10 @@ function count(list, keyFn) {
 }
 
 // Barres horizontales en HTML (une ligne par pilote ou écurie).
-function bars(rows) {
-  if (!rows.length) return empty('Rien à afficher pour cette saison.');
+// Au plus 8 lignes : les blocs voisins gardent des hauteurs proches dans la grille.
+function bars(all) {
+  if (!all.length) return empty('Rien à afficher pour cette saison.');
+  const rows = all.slice(0, 8);
   const top = Math.max(...rows.map((r) => Math.abs(r.value)), 1);
   return `<div class="bars">${rows.map((r) => `
     <a class="bar" href="${r.href}" style="--c:${r.color}">

@@ -5,12 +5,12 @@ import { pageHead, empty } from '../ui.js';
 
 export const title = () => 'Actualités';
 
-const CAT_COLOR = { Transferts: '#ffc400', Écuries: '#27f4d2', Règlement: '#b04cff', Calendrier: '#64c4ff', Course: '#ff2a3c', Paddock: '#a19c95' };
 const day = (s) => new Date(`${s}T12:00:00`);
 
+// Pas de couleur par thème : sur ce site, une couleur désigne toujours une écurie.
 export function newsCard(n) {
-  return `<article class="news" data-cat="${esc(n.cat)}" style="--c:${CAT_COLOR[n.cat] || '#a19c95'}">
-    <div class="news__meta"><span class="chip chip--team">${esc(n.cat)}</span><time datetime="${esc(n.date)}">${esc(n.approx || fmtFull(day(n.date)))}</time></div>
+  return `<article class="news" data-cat="${esc(n.cat)}">
+    <div class="news__meta"><span class="chip">${esc(n.cat)}</span><time datetime="${esc(n.date)}">${esc(n.approx || fmtFull(day(n.date)))}</time></div>
     <h3>${esc(n.title)}</h3>
     <p>${esc(n.text)}</p>
     <a class="news__src" href="${esc(n.url)}" target="_blank" rel="noopener">Source : ${esc(n.source)} ↗</a>
