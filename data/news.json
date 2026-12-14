@@ -31,7 +31,7 @@
       "date": "2026-12-14",
       "cat": "Paddock",
       "title": "Hamilton veut plus de puissance en 2027... mais Ferrari doit progresser partout",
-      "text": "Cet article est issu du contenu réservé aux abonnés d'Autosport et vous est offert.",
+      "text": "Deuxième du championnat constructeurs, Ferrari met son retard sur le compte du moteur. Mais pour décrocher un premier titre pilotes depuis 2007, le chantier est bien plus large.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/hamilton-veut-plus-puissance-2027-mais-ferrari-doit-progresser-partout/10882374/",
       "auto": true
@@ -49,7 +49,7 @@
       "date": "2026-12-13",
       "cat": "Écuries",
       "title": "Ce qui compte encore plus qu'un nouveau directeur d'équipe pour Aston Martin et Stroll",
-      "text": "Cet article est issu du contenu réservé aux abonnés d'Autosport et vous est offert.",
+      "text": "Le choix de Jonathan Wheatley comme directeur d'équipe se justifie pleinement, mais Aston Martin a besoin d'un élément encore plus décisif pour se relancer.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/element-plus-important-que-directeur-equipe-aston-martin/10882375/",
       "auto": true
@@ -98,14 +98,6 @@
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/pourquoi-hamilton-imite-pas-alonso-verstappen-rouler-ailleurs/10882232/",
       "auto": true
-    },
-    {
-      "date": "2026-12-12",
-      "cat": "Paddock",
-      "title": "Hamilton : « Avec leur moteur, on aurait gagné le titre »",
-      "text": "Lewis Hamilton estime que Ferrari aurait été championne en 2026 avec le groupe propulseur des écuries de tête.",
-      "source": "Motorsport Week",
-      "url": "https://motorsportweek.com/2026/12/12/lewis-hamilton-makes-bold-ferrari-f1-claim"
     },
     {
       "date": "2026-12-12",
@@ -183,7 +175,7 @@
       "date": "2026-12-11",
       "cat": "Transferts",
       "title": "Critiqué à Abu Dhabi, Hadjar résout pourtant l'équation du second baquet Red Bull",
-      "text": "Cet article est issu du contenu réservé aux abonnés d'Autosport et vous est offert.",
+      "text": "Critiqué pour son attitude après une course d'Abu Dhabi où il a perdu la tête depuis la pole, Isack Hadjar est peut-être en train de régler le casse-tête du second pilote Red Bull.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/hadjar-resout-equation-second-baquet-red-bull/10881823/",
       "auto": true
@@ -212,15 +204,6 @@
       "text": "Lors de sa dernière réunion de l'année, le Conseil mondial du sport automobile a approuvé une série d'amendements sportifs, techniques, financiers et opérationnels au règlement 2027, et confirmé une nouvelle ère de moteurs V8 en Formule 1.",
       "source": "FIA",
       "url": "https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council"
-    },
-    {
-      "date": "2026-12-10",
-      "cat": "Écuries",
-      "title": "Jonathan Wheatley est le nouveau patron d'Aston Martin F1",
-      "text": "La rumeur circulait dans le paddock depuis très longtemps, mais c'est enfin officiel depuis jeudi : Jonathan Wheatley est le nouveau directeur d'équipe d'Aston Martin.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/jonathan-wheatley-nouveau-patron-aston-martin/10882047/",
-      "auto": true
     },
     {
       "date": "2026-12-10",
@@ -305,15 +288,6 @@
     },
     {
       "date": "2026-12-08",
-      "approx": "Décembre 2026",
-      "cat": "Course",
-      "title": "Hadjar le plus rapide des essais d'après-saison à Abu Dhabi",
-      "text": "Isack Hadjar (Red Bull) a signé le meilleur temps des essais d'après-saison à Yas Marina, une séance perturbée par des arrêts pour les deux pilotes Ferrari.",
-      "source": "RacingNews365",
-      "url": "https://racingnews365.com/"
-    },
-    {
-      "date": "2026-12-08",
       "cat": "Règlement",
       "title": "McLaren demande la révision de la pénalité de Norris à Abu Dhabi",
       "text": "McLaren a officiellement demandé un droit de révision de la décision des commissaires d'infliger cinq secondes de pénalité à Lando Norris au Grand Prix d'Abu Dhabi.",
@@ -379,7 +353,7 @@
       "date": "2026-12-08",
       "cat": "Paddock",
       "title": "Vasseur admet que Ferrari n'a pas assez misé sur le moteur 2026",
-      "text": "L'heure est au bilan en cette fin de saison.",
+      "text": "Frédéric Vasseur reconnaît que Ferrari a privilégié le châssis au détriment du moteur dans son projet 2026, et l'a payé cette saison. Il s'attend à une situation différente en 2027.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/vasseur-admet-ferrari-pas-mise-assez-moteur-2026/10881456/",
       "auto": true
@@ -410,15 +384,6 @@
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/audi-prepare-nouveau-moteur-2028-viser-titre-2030/10881254/",
       "auto": true
-    },
-    {
-      "date": "2026-12-07",
-      "approx": "Décembre 2026",
-      "cat": "Course",
-      "title": "Pénalité maintenue pour Norris à Abu Dhabi",
-      "text": "La demande de révision déposée par McLaren a été rejetée : la pénalité infligée à Lando Norris lors du dernier Grand Prix reste valable.",
-      "source": "RacingNews365",
-      "url": "https://racingnews365.com/"
     },
     {
       "date": "2026-12-07",
@@ -535,5 +500,8 @@
       "source": "GPFans",
       "url": "https://www.gpfans.com/en/f1-news/1093976/f1-2027-launch-event-milan-dates-tickets/"
     }
+  ],
+  "exclus": [
+    "https://fr.motorsport.com/f1/news/jonathan-wheatley-nouveau-patron-aston-martin/10882047/"
   ]
 }
