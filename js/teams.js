@@ -36,6 +36,14 @@ export function teamKey(idOrName = '') {
   return idOrName;
 }
 
+// Nom affiché : Jolpica donne « Alpine F1 Team », « Haas F1 Team », « RB F1 Team »… on garde le nom court.
+// L'écurie « RB » s'appelle Racing Bulls depuis 2025.
+export function teamName(name = '', season) {
+  const short = name.replace(/\s+F1 Team$/i, '').trim();
+  if (short === 'RB') return Number(season) >= 2025 ? 'Racing Bulls' : 'RB';
+  return short || name;
+}
+
 export function teamColor(idOrName, fallback) {
   const c = COLORS[teamKey(idOrName)];
   if (c) return c;

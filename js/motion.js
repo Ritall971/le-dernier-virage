@@ -12,22 +12,40 @@ if (enabled) document.documentElement.classList.add('motion');
 const REVEAL = '.hero__inner, .page-head, .section__head, .card, .row, .race, .stat, .chart, .table-wrap, .session, .profile__inner, .track-wrap, .car-hero, .specs > div, .livery, .notice, .rc, .tabs';
 const COUNT = '.card__stat, .row__pts, .stat b';
 
+const pending = new Set();
+
+function show(el) {
+  if (!pending.delete(el)) return;
+  io.unobserve(el);
+  el.classList.add('in');
+  for (const n of el.matches(COUNT) ? [el] : el.querySelectorAll(COUNT)) countUp(n);
+  // Une fois l'animation finie, on libère la couche graphique.
+  el.addEventListener('transitionend', () => el.classList.add('done'), { once: true });
+}
+
 const io = enabled ? new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    const el = e.target;
-    io.unobserve(el);
-    el.classList.add('in');
-    for (const n of el.matches(COUNT) ? [el] : el.querySelectorAll(COUNT)) countUp(n);
-    // Une fois l'animation finie, on libère la couche graphique.
-    el.addEventListener('transitionend', () => el.classList.add('done'), { once: true });
-  }
+  for (const e of entries) if (e.isIntersecting) show(e.target);
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+
+// Un défilement rapide (ou un saut en bas de page) peut faire passer un élément sans qu'il croise l'écran :
+// tout ce qui est déjà au-dessus du bas de l'écran apparaît, pour ne jamais laisser de trou dans la page.
+let sweeping = false;
+function sweep() {
+  sweeping = false;
+  const limit = window.innerHeight;
+  for (const el of [...pending]) if (el.getBoundingClientRect().top < limit) show(el);
+}
+if (enabled) {
+  window.addEventListener('scroll', () => { if (!sweeping) { sweeping = true; requestAnimationFrame(sweep); } }, { passive: true });
+  window.addEventListener('resize', () => requestAnimationFrame(sweep), { passive: true });
+}
 
 export function enhance(root) {
   if (!enabled) return;
   const els = root.querySelectorAll(REVEAL);
   const groups = new Map();
+  pending.clear(); // éléments de la page précédente, retirés du DOM
+  io.disconnect();
   for (const el of els) {
     if (el.parentElement.closest('.rv')) continue; // le parent apparaît déjà, pas de double animation
     // Décalage en cascade entre éléments frères, plafonné pour ne pas faire attendre.
@@ -35,6 +53,7 @@ export function enhance(root) {
     groups.set(el.parentElement, i + 1);
     el.style.setProperty('--d', `${Math.min(i, 10) * 45}ms`);
     el.classList.add('rv');
+    pending.add(el);
     io.observe(el);
   }
 }

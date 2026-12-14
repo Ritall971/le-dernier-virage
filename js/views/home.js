@@ -50,7 +50,7 @@ export async function render() {
         <small>${esc(ns.label)} · ${esc(raceName(next.raceName))}</small>
         <div class="countdown" data-countdown="${ns.start.toISOString()}">${countdown(ns.start)}</div>
         <small>${esc(fmtLong(ns.start))} à ${esc(fmtTime(ns.start))}</small>
-      </div>` : ''}
+      </div>` : leader && !next ? seasonSummary(rows, ds.round) : ''}
     </div>
     ${kerb()}
   </section>
@@ -60,23 +60,36 @@ export async function render() {
       <div class="podium">
         ${rows.slice(0, 3).map((s) => driverCard({ driver: s.Driver, team: s.Constructors.at(-1), pos: s.position, stat: s.points, photo: photo(s.Driver) })).join('') || empty('Aucun point attribué pour le moment.')}
       </div>
-      <div class="rows">${rows.slice(3).map(driverRow).join('')}</div>
+      <div class="rows">${rows.slice(3, 10).map(driverRow).join('')}</div>
+      ${rows.length > 10 ? `<a class="link-more link-more--center" href="#/classements/pilotes">Classement complet des ${rows.length} pilotes →</a>` : ''}
     </section>
-
-    <div class="two-col">
-      ${last ? lastRaceBlock(last) : ''}
-      ${next ? nextRaceBlock(next) : ''}
-    </div>
 
     ${latestNews.length ? `<section class="section">
       ${sectionHead('Actualités', '#/actualites', 'Toutes les actualités')}
       <div class="news-list news-list--row">${latestNews.map(newsCard).join('')}</div>
     </section>` : ''}
 
+    <div class="${last && next ? 'two-col' : ''}">
+      ${last ? lastRaceBlock(last) : ''}
+      ${next ? nextRaceBlock(next) : ''}
+    </div>
+
     <section class="section">
       ${sectionHead('Constructeurs', '#/classements/ecuries', 'Classement complet')}
       <div class="rows">${cs.rows.slice(0, 5).map(teamRow).join('') || empty('Pas encore de classement.')}</div>
     </section>
+  </div>`;
+}
+
+// Intersaison : à la place du compte à rebours, le bilan du champion.
+function seasonSummary(rows, round) {
+  const [first, second] = rows;
+  const wins = Number(first.wins) || 0;
+  const gapPts = Number(first.points) - Number(second?.points || 0);
+  return `<div class="hero__side">
+    <small>Titre remporté avec</small>
+    <div class="countdown">${esc(first.points)} pts</div>
+    <small>${wins} victoire${wins > 1 ? 's' : ''} en ${esc(round)} manches${second ? ` · ${gapPts} pts d'avance sur ${esc(second.Driver.familyName)}` : ''}</small>
   </div>`;
 }
 

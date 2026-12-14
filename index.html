@@ -21,20 +21,25 @@
   <header class="site-header">
     <div class="site-header__inner">
       <a class="logo" href="#/" aria-label="Le dernier virage, accueil"><img class="logo__mark" src="assets/logo.svg" alt="" width="30" height="30">Le dernier<span>/</span>virage</a>
-      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
         <a href="#/direct" data-nav="direct"><i class="live-dot" id="nav-live-dot" hidden></i>Direct</a>
         <a href="#/actualites" data-nav="actualites">Actualités</a>
         <a href="#/classements" data-nav="classements">Classements</a>
         <a href="#/statistiques" data-nav="statistiques">Stats</a>
         <a href="#/calendrier" data-nav="calendrier">Calendrier</a>
-        <a href="#/pilotes" data-nav="pilotes">Pilotes</a>
-        <a href="#/ecuries" data-nav="ecuries">Écuries</a>
-        <a href="#/circuits" data-nav="circuits">Circuits</a>
+        <div class="nav-group">
+          <button type="button" class="nav-group__btn" aria-expanded="false" aria-controls="nav-plateau">Plateau</button>
+          <div class="nav-group__menu" id="nav-plateau">
+            <a href="#/pilotes" data-nav="pilotes">Pilotes</a>
+            <a href="#/ecuries" data-nav="ecuries">Écuries</a>
+            <a href="#/circuits" data-nav="circuits">Circuits</a>
+          </div>
+        </div>
         <a href="#/pronos" data-nav="pronos">Pronos</a>
-        <a href="#/compte" data-nav="compte">Compte</a>
+        <a href="#/compte" data-nav="compte" class="nav-account" title="Mon compte"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="nav-account__label">Compte</span></a>
       </nav>
       <label class="season-pick"><span>Saison</span><select id="season-select" aria-label="Choisir la saison"><option>2026</option></select></label>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
   </header>
 

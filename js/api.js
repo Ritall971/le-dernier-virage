@@ -1,5 +1,6 @@
 // Accès aux données. Jolpica pour la saison, OpenF1 pour le direct et les photos.
 import { CONFIG } from './config.js';
+import { teamName } from './teams.js';
 
 // Saison affichée : choisie dans l'en-tête, gardée d'une visite à l'autre.
 // Les cinq dernières années ; la plus récente suit le calendrier (2027 dès janvier 2027).
@@ -63,7 +64,7 @@ async function jolpicaFetch(path) {
 async function jolpica(path) {
   const key = `j:${path}`;
   const cached = cacheGet(key);
-  if (cached) return cached;
+  if (cached) return renameTeams(cached, seasonOfPath(path));
   if (inflight.has(key)) return inflight.get(key);
 
   const p = (async () => {
@@ -74,7 +75,7 @@ async function jolpica(path) {
         if (!res.ok) throw new ApiError(`La source de données a répondu ${res.status}.`);
         const json = await res.json();
         cacheSet(key, json.MRData);
-        return json.MRData;
+        return renameTeams(json.MRData, seasonOfPath(path));
       } catch (e) {
         if (e instanceof ApiError) throw e;
         // Jolpica a déjà répondu : c'est une limite de débit passagère, pas une coupure.
@@ -94,6 +95,17 @@ async function jolpica(path) {
 }
 
 export class ApiError extends Error {}
+
+// Noms d'écuries courts partout (« Alpine » plutôt que « Alpine F1 Team ») : appliqué une fois, à l'arrivée des données.
+const seasonOfPath = (path) => yearOf(path.match(/^([0-9]{4}|current)/)?.[1] || 'current');
+function renameTeams(o, y) {
+  if (Array.isArray(o)) { for (const v of o) renameTeams(v, y); return o; }
+  if (o && typeof o === 'object') {
+    if (typeof o.constructorId === 'string' && typeof o.name === 'string') o.name = teamName(o.name, y);
+    for (const v of Object.values(o)) if (v && typeof v === 'object') renameTeams(v, y);
+  }
+  return o;
+}
 
 // ---------- Saison ----------
 // Chaque fonction prend la saison affichée, sauf si on en précise une ('current' pour les pronostics et le direct).
@@ -130,7 +142,7 @@ function snapshot(s) {
   if (!snaps.has(y)) {
     snaps.set(y, fetch(`data/${y}.json`, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => (d?.races && upToDate(d) ? hydrate(d) : null))
+      .then((d) => (d?.races && upToDate(d) ? hydrate(renameTeams(d, y)) : null))
       .catch(() => null));
   }
   return snaps.get(y);
