@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "items": [
     {
       "date": "2026-12-14",
@@ -34,6 +34,42 @@
       "text": "Deuxième du championnat constructeurs, Ferrari met son retard sur le compte du moteur. Mais pour décrocher un premier titre pilotes depuis 2007, le chantier est bien plus large.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/hamilton-veut-plus-puissance-2027-mais-ferrari-doit-progresser-partout/10882374/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Écuries",
+      "title": "Qui pour remplacer Vasseur à la tête de Ferrari ?",
+      "text": "Ferrari est à la recherche d'un nouveau directeur d'écurie, après la démission de Frédéric Vasseur ce lundi.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/qui-pour-remplacer-vasseur-chez-ferrari-candidats/10882777/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Écuries",
+      "title": "Pourquoi le départ de Vasseur ne suffira pas à changer le destin de Ferrari",
+      "text": "Frédéric Vasseur a quitté son poste de directeur d'équipe chez Ferrari. Mais la question de l'après ne se limite pas au profil de son successeur.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/pourquoi-depart-vasseur-suffira-pas-changer-destin-ferrari/10882758/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Paddock",
+      "title": "Isack Hadjar regrette ses échanges radio tendus avec son ex-ingénieur",
+      "text": "Isack Hadjar n'a jamais vraiment cherché à masquer ses émotions dans un cockpit de Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/isack-hadjar-regrette-echanges-tendus-ex-ingenieur/10882536/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-14",
+      "cat": "Paddock",
+      "title": "Vasseur a-t-il fait mieux que ses prédécesseurs chez Ferrari ?",
+      "text": "Pendant presque quatre ans jour pour jour, Frédéric Vasseur a dirigé Ferrari en Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/statistiques-bilan-frederic-vasseur-ferrari/10882722/",
       "auto": true
     },
     {
