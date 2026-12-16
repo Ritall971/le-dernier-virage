@@ -1,6 +1,60 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "items": [
+    {
+      "date": "2026-12-15",
+      "cat": "Calendrier",
+      "title": "Williams choisit le 50e anniversaire de l'équipe pour lancer sa saison 2027",
+      "text": "Williams dévoilera la livrée de sa monoplace 2027 de Formule 1 lors d'un événement organisé à Londres le 8 février.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/williams-choisit-50e-anniversaire-equipe-lancer-saison-2027/10883039/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-15",
+      "cat": "Calendrier",
+      "title": "McLaren révèle la date de prise de fonction de Gianpiero Lambiase",
+      "text": "Gianpiero Lambiase prendra ses fonctions de directeur des opérations en piste chez McLaren en Formule 1 le 1er juillet 2027, à l'issue de sa période de préavis chez Red Bull.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-revele-date-prise-fonction-gianpiero-lambiase/10883040/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-15",
+      "cat": "Écuries",
+      "title": "Hamilton réagit au départ de Vasseur de la direction de Ferrari",
+      "text": "Lewis Hamilton a publié un message après la démission de Fred Vasseur de son poste de directeur de l'écurie Ferrari en Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/lewis-hamilton-reagit-depart-fred-vasseur-direction-ferrari/10882988/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-15",
+      "cat": "Paddock",
+      "title": "Comment Rafael Nadal a aidé Hadjar à comprendre son état d'esprit en F1",
+      "text": "Demandez à la plupart des pilotes de Formule 1 ce qui les pousse à revenir sur la grille de départ, et leur réponse tournera généralement autour de la vitesse pure ou des trophées.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/comment-rafael-nadal-aide-hadjar-comprendre-etat-esprit-f1/10882811/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-15",
+      "cat": "Course",
+      "title": "Jacques Villeneuve : Hamilton a pris le pouvoir sur Leclerc chez Ferrari",
+      "text": "Le champion du monde de Formule 1 1997, Jacques Villeneuve, estime que Lewis Hamilton a profité des dernières courses de la saison 2026 pour prendre le contrôle de Ferrari au détriment de Charles Leclerc.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/jacques-villeneuve-lewis-hamilton-pris-pouvoir-charles-leclerc-ferrari/10882509/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-15",
+      "cat": "Paddock",
+      "title": "Wolff : c'est en 2018 que j'ai commencé à croire que Kimi Antonelli pouvait devenir champion du monde",
+      "text": "En 2018, Kimi Antonelli était un pilote de karting âgé de 11 ans, mais Toto Wolff, directeur de l'écurie Mercedes, affirme qu'il croyait déjà que le jeune Italien pourrait devenir champion du monde de Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/toto-wolff-2018-commence-croire-kimi-antonelli-champion-monde/10882950/",
+      "auto": true
+    },
     {
       "date": "2026-12-14",
       "cat": "Paddock",
@@ -483,58 +537,6 @@
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/top-flops-grand-prix-abu-dhabi-2026-captivant/10881129/",
       "auto": true
-    },
-    {
-      "date": "2026-12-06",
-      "cat": "Course",
-      "title": "Antonelli champion du monde, Mercedes réalise le doublé",
-      "text": "Andrea Kimi Antonelli remporte le titre pilotes 2026 avec 442 points et 10 victoires, devant Max Verstappen. Mercedes décroche aussi le titre constructeurs. Verstappen gagne le Grand Prix d'Abu Dhabi, dernière manche de la saison, devant Piastri et Antonelli.",
-      "source": "Résultats Jolpica F1",
-      "url": "https://github.com/jolpica/jolpica-f1"
-    },
-    {
-      "date": "2026-12-06",
-      "cat": "Règlement",
-      "title": "En \"désaccord\" avec les commissaires, McLaren pourrait contester la pénalité de Norris",
-      "text": "Malgré la victoire impressionnante de Max Verstappen à Abu Dhabi, McLaren pensait avoir fait le nécessaire pour décrocher la troisième place du championnat constructeurs.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mclaren-envisage-droit-revision-penalite-norris-abu-dhabi/10881142/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-06",
-      "cat": "Règlement",
-      "title": "Norris pénalisé, McLaren perd la troisième place du championnat",
-      "text": "Lando Norris a reçu cinq secondes de pénalité après le Grand Prix d'Abu Dhabi.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/norris-penalise-mclaren-perd-troisieme-place-championnat-2026/10881107/",
-      "auto": true
-    },
-    {
-      "date": "2026-11-26",
-      "cat": "Transferts",
-      "title": "Bearman prolongé chez Haas : la grille 2027 est complète",
-      "text": "Haas confirme Oliver Bearman pour 2027 après de longues discussions avec Ferrari. Il fera équipe avec le rookie brésilien Rafael Câmara, qui remplace Esteban Ocon. Toutes les places de la grille 2027 sont désormais attribuées.",
-      "source": "Formula1.com",
-      "url": "https://www.formula1.com/en/latest/article/bearman-to-continue-with-haas-for-2027-as-he-completes-next-years-grid.dRq9fWh9OGjhXuShgGnqE"
-    },
-    {
-      "date": "2026-11-25",
-      "approx": "Novembre 2026",
-      "cat": "Transferts",
-      "title": "Grille 2027 : une seule nouvelle tête",
-      "text": "Mercedes (Antonelli, Russell), Red Bull (Verstappen, Hadjar), McLaren (Norris, Piastri), Ferrari (Leclerc, Hamilton), Aston Martin (Alonso, Stroll), Racing Bulls (Lawson, Lindblad), Alpine (Gasly, Colapinto), Williams (Albon, Sainz), Audi (Hülkenberg, Bortoleto) et Cadillac (Pérez, Bottas) gardent leurs pilotes. Le seul changement est l'arrivée de Câmara chez Haas. Leclerc est lié à Ferrari jusqu'en 2028 au moins.",
-      "source": "ESPN",
-      "url": "https://www.espn.com/f1/story/_/id/49515865/f1-2027-driver-lineups-lewis-hamilton-max-verstappen-seat-contract"
-    },
-    {
-      "date": "2026-11-01",
-      "approx": "Automne 2026",
-      "cat": "Calendrier",
-      "title": "La saison 2027 sera lancée à Milan le 18 février",
-      "text": "Après Londres en 2025, la F1 organise « F1 The Show » à l'Unipol Dome de Milan, au cœur d'un festival du 18 au 20 février 2027. Les 22 pilotes et les 11 directeurs d'équipe seront sur scène ; Ferrari y dévoilerait sa livrée 2027.",
-      "source": "GPFans",
-      "url": "https://www.gpfans.com/en/f1-news/1093976/f1-2027-launch-event-milan-dates-tickets/"
     }
   ],
   "exclus": [
