@@ -56,6 +56,15 @@
       "auto": true
     },
     {
+      "date": "2026-12-17",
+      "cat": "Paddock",
+      "title": "Le procès d'Adrian Sutil s'est ouvert en Allemagne",
+      "text": "Le procès de l'ancien pilote de Formule 1 Adrian Sutil s'est ouvert mercredi devant le tribunal régional de Stuttgart.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/proces-adrian-sutil-ouvert-allemagne/10883549/",
+      "auto": true
+    },
+    {
       "date": "2026-12-16",
       "cat": "Écuries",
       "title": "Ce que Ferrari attend de son prochain directeur d'équipe : \"Nous avons besoin de leadership, pas de grands noms\"",
@@ -527,15 +536,6 @@
       "text": "Lewis Hamilton et Helmut Marko ne partiront décidément pas en vacances ensemble.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/courte-reponse-helmut-marko-lewis-hamilton-abu-dhabi/10881613/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Écuries",
-      "title": "Red Bull juge évidente la pénalité de Norris à Abu Dhabi",
-      "text": "Le patron de Red Bull, Laurent Mekies, estime que la pénalité controversée de cinq secondes infligée à Lando Norris au Grand Prix d'Abu Dhabi de Formule 1 était une évidence.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/red-bull-juge-evidente-penalite-lando-norris-gp-abu-dhabi/10881518/",
       "auto": true
     }
   ],
