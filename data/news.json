@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "items": [
     {
       "date": "2026-12-16",
@@ -62,6 +62,15 @@
       "text": "Depuis que la présence mondiale de la Formule 1 a pris une ampleur considérable, ses principaux dirigeants sont confrontés à une question presque existentielle : peut-on vraiment parler d'un championnat du monde sans…",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/pourquoi-retour-f1-afrique-encore-loin-concretiser/10882508/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-16",
+      "cat": "Écuries",
+      "title": "Le PDG de Ferrari explique le départ de Fred Vasseur",
+      "text": "Il y a encore deux jours, Fred Vasseur devait participer mercredi au traditionnel déjeuner de Noël de Ferrari avec les médias, dans son rôle habituel de directeur de l'équipe de Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/ferrari-pdg-explique-depart-fred-vasseur/10883333/",
       "auto": true
     },
     {
@@ -527,15 +536,6 @@
       "text": "Avec trois podiums consécutifs, Oscar Piastri a terminé la saison 2026 sur une bonne dynamique.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/pourquoi-arret-tardif-mclaren-a-t-il-coute-victoire-piastri/10881338/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Paddock",
-      "title": "Audi prépare un nouveau moteur pour 2028 avant de viser le titre en 2030",
-      "text": "Mattia Binotto a révélé qu'Audi travaillait à la conception d'un nouveau moteur pour la saison 2028 de Formule 1, avec l'objectif de jouer le titre en 2030.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/audi-prepare-nouveau-moteur-2028-viser-titre-2030/10881254/",
       "auto": true
     }
   ],
