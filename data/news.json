@@ -2,6 +2,60 @@
   "updated": "2026-12-17",
   "items": [
     {
+      "date": "2026-12-17",
+      "cat": "Paddock",
+      "title": "La saison 2027 d'Audi sera-t-elle vraiment sacrifiée ?",
+      "text": "La saison 2026 de Formule 1 a marqué l'arrivée, pour la première fois depuis 24 ans, de nouveaux motoristes.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/audi-saison-2027-sera-t-elle-sacrifiee/10883469/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-17",
+      "cat": "Écuries",
+      "title": "L'étrange Noël de la Scuderia Ferrari, sans Frédéric Vasseur",
+      "text": "Jusqu'à lundi matin, le traditionnel déjeuner de Noël de Ferrari, à Maranello, devait permettre de retrouver son directeur d'équipe, Frédéric Vasseur, et de l'interroger sur le bilan de la Scuderia en 2026.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/etrange-noel-scuderia-ferrari-sans-frederic-vasseur/10883431/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-17",
+      "cat": "Transferts",
+      "title": "Norris : Mercedes restera l'équipe à battre en 2027",
+      "text": "Lando Norris estime que Mercedes est bien placée pour prolonger sa dynamique victorieuse lors de la saison 2027, mais il garde \"une très grande confiance\" dans la capacité de McLaren à se battre avec l'écurie d'usine.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/lando-norris-mercedes-restera-equipe-a-battre-2027/10883397/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-17",
+      "cat": "Paddock",
+      "title": "Vasseur était impuissant face aux tensions Hamilton-Leclerc selon Villeneuve",
+      "text": "Jacques Villeneuve ne fait pas de Frédéric Vasseur le seul responsable des difficultés de Ferrari.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/vasseur-impuissant-tensions-hamilton-leclerc-chez-ferrari-selon-villeneuve/10883391/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-17",
+      "cat": "Transferts",
+      "title": "Wolff n'aime pas les consignes d'équipe : \"Ça jette une ombre sur un titre\"",
+      "text": "\" C'est par ces mots que Toto Wolff, directeur de Mercedes, a mis fin au duel entre les deux Flèches d'Argent dans les premiers tours du Grand Prix du Qatar.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/toto-wolff-aime-pas-consignes-equipe-jette-ombre-titre/10883214/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-17",
+      "cat": "Écuries",
+      "title": "Les actionnaires de Cadillac F1 écartés d'une enquête pénale aux États-Unis",
+      "text": "Actionnaire de Cadillac en Formule 1, Mark Walter ne fait plus l'objet d'une enquête pour une possible fraude impliquant ses compagnies d'assurance.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/actionnaires-cadillac-fin-enquete-penale-etats-unis/10883330/",
+      "auto": true
+    },
+    {
       "date": "2026-12-16",
       "cat": "Écuries",
       "title": "Ce que Ferrari attend de son prochain directeur d'équipe : \"Nous avons besoin de leadership, pas de grands noms\"",
@@ -482,60 +536,6 @@
       "text": "Le patron de Red Bull, Laurent Mekies, estime que la pénalité controversée de cinq secondes infligée à Lando Norris au Grand Prix d'Abu Dhabi de Formule 1 était une évidence.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/red-bull-juge-evidente-penalite-lando-norris-gp-abu-dhabi/10881518/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Paddock",
-      "title": "Hadjar domine les essais d'Abu Dhabi, des soucis moteur chez Ferrari",
-      "text": "Même si la saison 2026 de Formule 1 s'est officiellement achevée dimanche soir, les écuries ont eu droit à une journée de roulage supplémentaire sur le circuit de Yas Marina.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/hadjar-domine-essais-abu-dhabi-ferrari-soucis-moteur/10881561/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Course",
-      "title": "Pourquoi Lambiase s'est excusé auprès de Verstappen avant leur dernière course",
-      "text": "Juste après le Grand Prix d'Abu Dhabi, dernière course en Formule 1 pour l'un des duos pilote-ingénieur de course les plus victorieux de ces dernières décennies, Max Verstappen a eu le sourire : \"J'ai gagné la…",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/pourquoi-gianpiero-lambiase-excuse-max-verstappen-avant-derniere-course/10881471/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Règlement",
-      "title": "McLaren remanie son programme junior et s'éloigne de la F2",
-      "text": "McLaren a annoncé une refonte de son programme de jeunes pilotes pour 2027, avec une attention désormais portée sur des profils situés plus bas dans la filière monoplace de la FIA.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mclaren-remanie-programme-junior-2027/10881515/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Paddock",
-      "title": "Vasseur admet que Ferrari n'a pas assez misé sur le moteur 2026",
-      "text": "Frédéric Vasseur reconnaît que Ferrari a privilégié le châssis au détriment du moteur dans son projet 2026, et l'a payé cette saison. Il s'attend à une situation différente en 2027.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/vasseur-admet-ferrari-pas-mise-assez-moteur-2026/10881456/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Transferts",
-      "title": "Sho Tsuboi rejoint la F2 avec le soutien de Toyota et Haas",
-      "text": "Pilote officiel Toyota et champion de Super Formula, Sho Tsuboi disputera la saison prochaine en Formule 2 avec Prema Racing.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/fia-f2/news/sho-tsuboi-rejoint-f2-2027/10881449/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Course",
-      "title": "Que cachait l'arrêt tardif de McLaren, et a-t-il vraiment coûté la victoire à Piastri ?",
-      "text": "Avec trois podiums consécutifs, Oscar Piastri a terminé la saison 2026 sur une bonne dynamique.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/pourquoi-arret-tardif-mclaren-a-t-il-coute-victoire-piastri/10881338/",
       "auto": true
     }
   ],
