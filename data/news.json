@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "items": [
+    {
+      "date": "2026-12-18",
+      "cat": "Calendrier",
+      "title": "Après Vasseur, un cadre historique quitte aussi Ferrari",
+      "text": "Matteo Togninalli, responsable de longue date de l'ingénierie piste chez Ferrari, a quitté l'écurie.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/nouveau-depart-ferrari-apres-vasseur-togninalli/10883644/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "cat": "Paddock",
+      "title": "Hadjar : \"Tout ce qu'il y a eu avant la F1, je n'y ai pris aucun plaisir\"",
+      "text": "La plupart des pilotes de Formule 1 gardent une certaine nostalgie de leurs années de karting et de formules de promotion.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/isack-hadjar-aucun-plaisir-parcours-avant-f1/10882535/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "cat": "Transferts",
+      "title": "Jack Doohan décroche un baquet d'usine Toyota en Super GT",
+      "text": "L'ancien pilote de Formule 1 Jack Doohan disputera une saison complète avec Toyota dans le championnat japonais de Super GT.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/supergt/news/jack-doohan-baquet-super-gt-2027-contrat-usine-toyota/10883598/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "cat": "Paddock",
+      "title": "Le titre de Norris a apaisé ses doutes : \"Mes mauvais jours sont moins mauvais\"",
+      "text": "Lando Norris assure ne plus connaître les mêmes niveaux de doute depuis son titre mondial 2025.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/lando-norris-confiance-mauvais-jours-doute-titre-2025/10883400/",
+      "auto": true
+    },
     {
       "date": "2026-12-17",
       "cat": "Paddock",
@@ -500,42 +536,6 @@
       "text": "Les horaires de départ de la saison 2027 de Formule 1 ont été dévoilés, alors que la discipline se prépare à organiser pour la première fois un championnat comportant 10 courses sprint.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/f1-2027-horaires-tous-les-grands-prix/10881764/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "cat": "Paddock",
-      "title": "À Abu Dhabi, Hamilton a eu la preuve qu'il peut lutter proprement avec Leclerc",
-      "text": "Lewis Hamilton estime que le Grand Prix d'Abu Dhabi a clairement montré qu'il pouvait se battre loyalement avec son coéquipier chez Ferrari, Charles Leclerc, malgré plusieurs incidents survenus en 2026.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/hamilton-gp-abu-dhabi-montre-lutter-proprement-leclerc-ferrari/10881644/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Règlement",
-      "title": "McLaren demande la révision de la pénalité de Norris à Abu Dhabi",
-      "text": "McLaren a officiellement demandé un droit de révision de la décision des commissaires d'infliger cinq secondes de pénalité à Lando Norris au Grand Prix d'Abu Dhabi.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mclaren-demande-revision-penalite-norris-abu-dhabi/10881652/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Paddock",
-      "title": "Liam Lawson participera à la Race of Champions 2027",
-      "text": "Liam Lawson participera à la Race of Champions 2027, organisée dans son pays, en Nouvelle-Zélande, au Hnry Stadium de Wellington, en janvier.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/liam-lawson-race-of-champions-2027/10881643/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-08",
-      "cat": "Paddock",
-      "title": "La courte réponse de Marko à Hamilton après ses critiques à Abu Dhabi",
-      "text": "Lewis Hamilton et Helmut Marko ne partiront décidément pas en vacances ensemble.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/courte-reponse-helmut-marko-lewis-hamilton-abu-dhabi/10881613/",
       "auto": true
     }
   ],
