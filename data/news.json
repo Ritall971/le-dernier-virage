@@ -38,6 +38,33 @@
       "auto": true
     },
     {
+      "date": "2026-12-18",
+      "cat": "Paddock",
+      "title": "Ferrari juge sa dernière évolution inutile et peut-être coûteuse pour 2027",
+      "text": "Ferrari a introduit cinq évolutions majeures au cours de la saison 2026 de Formule 1 : quatre sur le châssis, auxquelles s'ajoute le package de Monza, qui ne se limitait pas à une configuration à faible traînée…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/ferrari-derniere-evolution-inutile-peut-etre-couteuse-pour-2027/10883610/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "cat": "Paddock",
+      "title": "On en sait plus sur le roulage de Max Verstappen à Portimão",
+      "text": "Le test de Max Verstappen dans une Mercedes Class 1 aux couleurs de Verstappen Racing a beaucoup fait parler.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/dtm/news/max-verstappen-roulage-portimao-dtm-f3-explications/10883750/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "cat": "Règlement",
+      "title": "Mercedes avait ciblé 2026 comme \"son année\" en pleine galère de l'effet de sol",
+      "text": "Toto Wolff a révélé que Mercedes avait désigné la saison 2026 de Formule 1 comme \"son année\" durant sa période sans titre sous la réglementation à effet de sol.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mercedes-avait-cible-2026-son-annee/10883501/",
+      "auto": true
+    },
+    {
       "date": "2026-12-17",
       "cat": "Paddock",
       "title": "La saison 2027 d'Audi sera-t-elle vraiment sacrifiée ?",
@@ -509,33 +536,6 @@
       "text": "La FIA a confirmé avoir reçu la demande de droit de révision déposée par McLaren concernant la pénalité de cinq secondes infligée à Lando Norris au Grand Prix d'Abu Dhabi.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/fia-fixe-date-examen-contestation-mclaren-abu-dhabi/10881850/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "cat": "Calendrier",
-      "title": "Max Verstappen dévoile sa livrée pour les 24 Heures de Daytona",
-      "text": "Max Verstappen a dévoilé la livrée qui habillera sa Mercedes-AMG GT3 aux 24 Heures de Daytona 2027.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/imsa/news/max-verstappen-devoile-livree-24h-daytona-2027/10881835/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "cat": "Paddock",
-      "title": "Russell encouragé par sa forme de fin de saison malgré des résultats mitigés",
-      "text": "George Russell estime que les progrès réalisés lors des \"cinq derniers Grands Prix\" d'une saison 2026 de Formule 1 très difficile ont été éclipsés par le resserrement de la hiérarchie.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/george-russell-encourage-forme-fin-saison-2026/10881763/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "cat": "Course",
-      "title": "F1 2027 : tous les horaires des Grands Prix et des sprints",
-      "text": "Les horaires de départ de la saison 2027 de Formule 1 ont été dévoilés, alors que la discipline se prépare à organiser pour la première fois un championnat comportant 10 courses sprint.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/f1-2027-horaires-tous-les-grands-prix/10881764/",
       "auto": true
     }
   ],
