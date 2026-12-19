@@ -38,6 +38,24 @@
       "auto": true
     },
     {
+      "date": "2026-12-19",
+      "cat": "Paddock",
+      "title": "20 000 personnes acclament Antonelli à Imola pour fêter son titre mondial",
+      "text": "Douze tours, quelques burnouts, et le point d'orgue d'une année déjà entrée dans l'histoire du sport automobile et du sport italien.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/festivites-titre-mondial-kimi-antonelli-imola-2026/10883960/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-19",
+      "cat": "Écuries",
+      "title": "Wolff : Les opposants au règlement 2026 \"se sont faits plus discrets\"",
+      "text": "Le patron de Mercedes, Toto Wolff, estime que les sceptiques du règlement 2026 \"se sont faits plus discrets\" au fil de la saison, après avoir vu des courses animées.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/toto-wolff-opposants-reglement-2026-plus-discrets/10883676/",
+      "auto": true
+    },
+    {
       "date": "2026-12-18",
       "cat": "Calendrier",
       "title": "Après Vasseur, un cadre historique quitte aussi Ferrari",
@@ -520,23 +538,6 @@
       "text": "L'ancien patron de l'équipe Audi prend la direction d'Aston Martin le 1er janvier 2027. Adrian Newey, qui assurait l'intérim, se concentre sur le développement des voitures, et Enrico Cardile devient directeur général chargé de la performance et de la technique. L'écurie a fini 10e sur 11 en 2026 avec 7 points.",
       "source": "Formula1.com",
       "url": "https://www.formula1.com/en/latest/article/aston-martin-announce-wheatley-as-new-team-principal-in-managerial-reshuffle.6H2o0obz0nexXWW5aSGsZV"
-    },
-    {
-      "date": "2026-12-10",
-      "cat": "Règlement",
-      "title": "Le Conseil mondial de la FIA valide les changements pour 2027",
-      "text": "Lors de sa dernière réunion de l'année, le Conseil mondial du sport automobile a approuvé une série d'amendements sportifs, techniques, financiers et opérationnels au règlement 2027, et confirmé une nouvelle ère de moteurs V8 en Formule 1.",
-      "source": "FIA",
-      "url": "https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council"
-    },
-    {
-      "date": "2026-12-10",
-      "cat": "Transferts",
-      "title": "Pérez quittera la F1 en 2029 : \"C'est mon dernier contrat\"",
-      "text": "À contre-courant des pilotes qui cherchent à prolonger leur carrière jusqu'à la quarantaine, Sergio Pérez ne compte pas rester en Formule 1 au-delà de son contrat actuel chez Cadillac.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/sergio-perez-dernier-contrat-fin-cadillac-2029/10881942/",
-      "auto": true
     }
   ],
   "exclus": [
