@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "items": [
+    {
+      "date": "2026-12-19",
+      "cat": "Paddock",
+      "title": "Quand McLaren cachait un stéthoscope pour gagner du temps au stand !",
+      "text": "La Formule 1 consiste à aller chercher des gains infimes partout où c'est possible.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/mclaren-astuce-stethoscope-ravitaillements-annees-2000/10883867/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-19",
+      "cat": "Paddock",
+      "title": "Horner, Rivola, Stella : la seule question que Ferrari doit se poser",
+      "text": "Dans les jours qui ont suivi l'annonce du départ de Frédéric Vasseur, qui a décidé de quitter son poste de directeur de Ferrari pour \"raisons personnelles\" - sujet sur lequel le",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/horner-rivola-stella-seule-question-que-ferrari-doit-se-poser/10883667/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-19",
+      "cat": "Transferts",
+      "title": "Red Bull recrute un nouveau talent néerlandais pour son programme junior",
+      "text": "Sacré champion d'Espagne de Formule 4, Kasper Schormans est le dernier pilote en date à rejoindre le programme de développement de Red Bull, qui vise à accompagner de jeunes talents vers la Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-recrute-nouveau-talent-neerlandais-programme-junior/10883855/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-19",
+      "cat": "Écuries",
+      "title": "Cadillac ouvre son usine moteur pour les V8 F1 de 2030",
+      "text": "General Motors a officiellement ouvert GM Performance Power Units (GMPPU), coentreprise créée avec TWG, actionnaire majoritaire de son écurie de Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/cadillac-ouvre-usine-moteur-v8-2030/10883850/",
+      "auto": true
+    },
     {
       "date": "2026-12-18",
       "cat": "Calendrier",
@@ -500,42 +536,6 @@
       "text": "À contre-courant des pilotes qui cherchent à prolonger leur carrière jusqu'à la quarantaine, Sergio Pérez ne compte pas rester en Formule 1 au-delà de son contrat actuel chez Cadillac.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/sergio-perez-dernier-contrat-fin-cadillac-2029/10881942/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-10",
-      "cat": "Règlement",
-      "title": "Le retour des V8 en Formule 1 pour 2030 est entériné",
-      "text": "Le dernier obstacle théorique au retour des moteurs V8 en Formule 1 a été levé.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/retour-moteur-v8-2030-enterine/10881991/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-10",
-      "cat": "Paddock",
-      "title": "Vasseur trouve \"assez évident\" de savoir où Ferrari doit progresser pour 2027",
-      "text": "Fred Vasseur a jugé \"assez évident\", pour Ferrari, de cibler ses points faibles en vue de la saison 2027, la transition étant beaucoup plus simple qu'en 2026.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/vasseur-assez-evident-savoir-ou-ferrari-doit-progresser-2027/10881824/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-10",
-      "cat": "Paddock",
-      "title": "\"Arrête de me dire des conneries\" : les échanges radio de Piastri à Abu Dhabi",
-      "text": "Deuxième du Grand Prix d'Abu Dhabi le week-end dernier, Oscar Piastri a égalé son meilleur résultat de la saison 2026, lui qui avait déjà fini deuxième au Japon.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/echanges-radio-piastri-mclaren-abu-dhabi-2026/10881904/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "cat": "Règlement",
-      "title": "Pénalité de Norris : la FIA fixe une date pour étudier la demande de McLaren",
-      "text": "La FIA a confirmé avoir reçu la demande de droit de révision déposée par McLaren concernant la pénalité de cinq secondes infligée à Lando Norris au Grand Prix d'Abu Dhabi.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/fia-fixe-date-examen-contestation-mclaren-abu-dhabi/10881850/",
       "auto": true
     }
   ],
