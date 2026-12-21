@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "items": [
+    {
+      "date": "2026-12-21",
+      "cat": "Écuries",
+      "title": "Andy Cowell quitte Aston Martin, un ex-ingénieur Honda arrive",
+      "text": "Aston Martin a recruté l'ancien ingénieur de Honda F1, David George, pour renforcer l'intégration de son unité de puissance, au moment où Andy Cowell, ancien directeur d'équipe, quitte la structure de Silverstone.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/andy-cowell-quitte-aston-martin-recrutement-ex-ingenieur-honda/10884216/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-21",
+      "cat": "Paddock",
+      "title": "Red Bull : les raisons d'un redressement saisissant en 2026",
+      "text": "Pour Pierre Waché, plusieurs facteurs expliquent la transformation de Red Bull, passée d'une faible avance sur le milieu de grille en début de saison de Formule 1 à la troisième place du championnat constructeurs.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-raisons-redressement-saisissant-2026/10884146/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-21",
+      "cat": "Calendrier",
+      "title": "Essais hivernaux F1 2027 : les dates et toutes les infos",
+      "text": "C'est le traditionnel lever de rideau d'une nouvelle saison : les essais hivernaux 2027 de Formule 1 permettront aux nouvelles monoplaces de rouler ensemble pour la première fois.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/essais-hivernaux-f1-2027-dates-infos/10884061/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-21",
+      "cat": "Écuries",
+      "title": "Le patron de Ferrari a trois axes de progression pour 2027",
+      "text": "Le directeur général de Ferrari, Benedetto Vigna, qui assure désormais l'intérim à la tête de l'écurie depuis la démission de Frédéric Vasseur lundi dernier, a fixé le cap que devra suivre la Scuderia en 2027.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/trois-axes-progression-ferrari-2027/10884014/",
+      "auto": true
+    },
     {
       "date": "2026-12-20",
       "cat": "Paddock",
@@ -502,42 +538,6 @@
       "text": "Lewis Hamilton estime que Ferrari aurait remporté le titre mondial cette année avec une unité de puissance comparable à celle de Mercedes.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/lewis-hamilton-ferrari-aurait-remporte-titre-2026-avec-meilleur-moteur/10882097/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-11",
-      "cat": "Paddock",
-      "title": "Colton Herta renonce à la F1 : \"La porte est fermée\"",
-      "text": "Après une saison 2026 passée avec la Formule 1 en ligne de mire, Colton Herta tourne la page et repart de zéro avec la Chevrolet Menards n°22 de Team Penske, quatrième voiture engagée par l'équipe aux 500 Miles…",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/indycar/news/colton-herta-renonce-reve-f1-porte-fermee/10882352/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-11",
-      "cat": "Course",
-      "title": "Red Bull doit corriger un sérieux problème de \"dégradation\" cet hiver",
-      "text": "Quand Max Verstappen a expliqué, après les qualifications du Grand Prix d'Italie en septembre, que sa voiture lui donnait l'impression d'être \"faite en papier\", il cherchait à décrire un problème technique qui…",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/red-bull-serieux-probleme-degradation-corriger/10882096/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-11",
-      "cat": "Transferts",
-      "title": "Les trois facteurs qui ont privé Antonelli de la victoire à Abu Dhabi",
-      "text": "Kimi Antonelli aurait-il pu signer une 11e victoire en Grand Prix dans sa saison 2026, achevée par un titre mondial en Formule 1 ?",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/trois-facteurs-prive-antonelli-victoire-abu-dhabi/10882207/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-11",
-      "cat": "Règlement",
-      "title": "McLaren \"mise tout\" sur le V8 Mercedes en 2030",
-      "text": "Zak Brown se dit confiant dans la capacité de son équipe à conserver son moteur Mercedes en 2030, alors que la marque allemande devra délaisser au moins une écurie cliente.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mclaren-mise-tout-moteur-v8-mercedes-2030/10882157/",
       "auto": true
     }
   ],
