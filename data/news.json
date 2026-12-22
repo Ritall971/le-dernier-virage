@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "items": [
+    {
+      "date": "2026-12-22",
+      "cat": "Transferts",
+      "title": "Ce que Audi a appris de ses débuts en F1 en 2026",
+      "text": "En 2026, Audi a affiché ses ambitions en étant la première écurie de Formule 1 à prendre la piste au mois de janvier.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/audi-apprentissage-premiere-saison-2026/10884340/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "cat": "Paddock",
+      "title": "Steiner : Des top teams trompent Pirelli avec des données aéro faussées de 50 %",
+      "text": "Comment la Formule 1 a-t-elle pu aborder la saison 2026 en étant prise de court par des faiblesses moteur et aérodynamiques que les simulateurs des écuries laissaient entrevoir depuis des années ?",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/steiner-top-teams-trompent-pirelli-donnees-fausses/10884330/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "cat": "Paddock",
+      "title": "Ferrari ne peut pas justifier de favoriser Hamilton ou Leclerc, selon Irvine",
+      "text": "L'ancien pilote de Formule 1 Eddie Irvine estime que Ferrari aurait du mal à justifier le choix de Lewis Hamilton ou de Charles Leclerc comme pilote numéro un.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/irvine-estime-ferrari-ne-peut-pas-justifier-favoriser-hamilton-ou-leclerc/10884127/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "cat": "Paddock",
+      "title": "Comment Racing Bulls a réalisé la meilleure saison de son histoire en F1",
+      "text": "Racing Bulls a sans doute été la grande surprise de la saison 2026 de Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/comment-racing-bulls-realise-meilleure-saison-histoire-f1/10883731/",
+      "auto": true
+    },
     {
       "date": "2026-12-21",
       "cat": "Écuries",
@@ -502,42 +538,6 @@
       "text": "La saison de Formule 1 est particulièrement longue, trop aux yeux de nombreux pilotes, mais cela n'empêche pas certains d'aller voir ailleurs quand ils le peuvent.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/pourquoi-hamilton-imite-pas-alonso-verstappen-rouler-ailleurs/10882232/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-12",
-      "cat": "Règlement",
-      "title": "Antonelli a reçu son trophée, Wolff taquine Ben Sulayem",
-      "text": "Toto Wolff, devait recevoir un trophée lors de la cérémonie de remise des prix de la FIA, à Shanghai.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/antonelli-trophee-gala-fia-wolff-ben-sulayem/10882501/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-12",
-      "cat": "Règlement",
-      "title": "McLaren soulève deux questions après le rejet de son droit de révision",
-      "text": "McLaren a pris acte du rejet, par la FIA, de son droit de révision concernant les cinq secondes de pénalité infligées à Lando Norris au Grand Prix d'Abu Dhabi.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mclaren-souleve-deux-questions-rejet-demande-penalite-norris/10882484/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-12",
-      "cat": "Règlement",
-      "title": "Pénalité de Norris à Abu Dhabi : la demande de McLaren rejetée",
-      "text": "McLaren a échoué dans sa tentative de faire annuler la pénalité de cinq secondes infligée à Lando Norris lors du Grand Prix d'Abu Dhabi, ce qui permet à Red Bull de conserver la troisième place du championnat des…",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/penalite-norris-demande-mclaren-rejetee-abu-dhabi/10882393/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-12",
-      "cat": "Paddock",
-      "title": "Hamilton : Ferrari aurait remporté le titre avec un meilleur moteur",
-      "text": "Lewis Hamilton estime que Ferrari aurait remporté le titre mondial cette année avec une unité de puissance comparable à celle de Mercedes.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/lewis-hamilton-ferrari-aurait-remporte-titre-2026-avec-meilleur-moteur/10882097/",
       "auto": true
     }
   ],
