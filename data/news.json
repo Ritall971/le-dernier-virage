@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "items": [
+    {
+      "date": "2026-12-24",
+      "cat": "Règlement",
+      "title": "Quel moteur pour chaque écurie en F1, et jusqu'à quand ?",
+      "text": "L'arrivée d'un nouveau règlement technique en 2026 a aussi rebattu les cartes chez les motoristes : Audi a fait son arrivée, Honda est officiellement revenu, et Red Bull a développé pour la première fois son propre…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/f1-2027-moteur-ecurie-fournisseurs-contrats/10884671/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-24",
+      "cat": "Paddock",
+      "title": "Irvine et \"les conneries\" sur le secret de Schumacher chez Ferrari",
+      "text": "Eddie Irvine a minimisé l'idée selon laquelle la réussite de Michael Schumacher devait tout à sa manière de travailler, estimant que le succès de son ancien coéquipier chez Ferrari reposait avant tout sur le talent.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/irvine-reputation-travailleur-schumacher-ferrari-conneries/10884130/",
+      "auto": true
+    },
     {
       "date": "2026-12-23",
       "cat": "Course",
@@ -520,24 +538,6 @@
       "text": "Frédéric Vasseur a quitté son poste de directeur d'équipe chez Ferrari. Mais la question de l'après ne se limite pas au profil de son successeur.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/pourquoi-depart-vasseur-suffira-pas-changer-destin-ferrari/10882758/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-14",
-      "cat": "Paddock",
-      "title": "Isack Hadjar regrette ses échanges radio tendus avec son ex-ingénieur",
-      "text": "Isack Hadjar n'a jamais vraiment cherché à masquer ses émotions dans un cockpit de Formule 1.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/isack-hadjar-regrette-echanges-tendus-ex-ingenieur/10882536/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-14",
-      "cat": "Paddock",
-      "title": "Vasseur a-t-il fait mieux que ses prédécesseurs chez Ferrari ?",
-      "text": "Pendant presque quatre ans jour pour jour, Frédéric Vasseur a dirigé Ferrari en Formule 1.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/statistiques-bilan-frederic-vasseur-ferrari/10882722/",
       "auto": true
     }
   ],
