@@ -11,6 +11,24 @@
       "auto": true
     },
     {
+      "date": "2026-12-25",
+      "cat": "Paddock",
+      "title": "Le come-back surprise de Villeneuve qui a stoppé un jeune Français",
+      "text": "Le retour de Jacques Villeneuve en Formule 1, qui s'est effectué chez Renault pour le Grand Prix de Chine 2004, a marqué la carrière de Franck Montagny.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/come-back-surprise-villeneuve-stoppe-rookie-francais/10602797/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "cat": "Règlement",
+      "title": "La FIA admet un règlement \"bien plus complexe que voulu\" en 2026",
+      "text": "La saison 2026 de Formule 1 a beaucoup fait parler les pilotes comme le public, et pas seulement parce qu'elle a sacré le plus jeune champion du monde de l'histoire.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/bilan-fia-reglement-2026-trop-complexe/10884906/",
+      "auto": true
+    },
+    {
       "date": "2026-12-24",
       "cat": "Règlement",
       "title": "Quel moteur pour chaque écurie en F1, et jusqu'à quand ?",
@@ -521,24 +539,6 @@
       "text": "Charles Leclerc met en garde contre l'allongement du calendrier, alors que de plus en plus de pays veulent accueillir un Grand Prix.",
       "source": "Motorsport Week",
       "url": "https://motorsportweek.com/2026/12/14/charles-leclerc-raises-concerns-over-expanding-f1-calendar"
-    },
-    {
-      "date": "2026-12-14",
-      "cat": "Écuries",
-      "title": "Ferrari annonce la démission de Frédéric Vasseur",
-      "text": "Ferrari a annoncé lundi matin avoir accepté la démission de Frédéric Vasseur et va maintenant chercher un successeur au Français.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/ferrari-annonce-demission-frederic-vasseur/10882694/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-14",
-      "cat": "Course",
-      "title": "Connaissez-vous l'histoire du trophée de champion du monde de F1 ?",
-      "text": "Remporter un titre de champion du monde de Formule 1, c'est entrer dans l'histoire.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/histoire-trophee-champion-du-monde-pilotes-constructeurs-f1/10882671/",
-      "auto": true
     }
   ],
   "exclus": [
