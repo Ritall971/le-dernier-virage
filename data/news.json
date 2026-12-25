@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "items": [
+    {
+      "date": "2026-12-25",
+      "cat": "Paddock",
+      "title": "La saison 2026 laissera-t-elle un bon ou un mauvais souvenir ?",
+      "text": "La saison 2026 de Formule 1 aurait difficilement pu débuter plus mal. Les premiers Grands Prix, en Australie, en Chine puis au Japon, ont été plutôt désastreux.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/quel-souvenir-laissera-saison-2026/10884830/",
+      "auto": true
+    },
     {
       "date": "2026-12-24",
       "cat": "Règlement",
@@ -529,15 +538,6 @@
       "text": "Remporter un titre de champion du monde de Formule 1, c'est entrer dans l'histoire.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/histoire-trophee-champion-du-monde-pilotes-constructeurs-f1/10882671/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-14",
-      "cat": "Paddock",
-      "title": "Hamilton veut plus de puissance en 2027... mais Ferrari doit progresser partout",
-      "text": "Deuxième du championnat constructeurs, Ferrari met son retard sur le compte du moteur. Mais pour décrocher un premier titre pilotes depuis 2007, le chantier est bien plus large.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/hamilton-veut-plus-puissance-2027-mais-ferrari-doit-progresser-partout/10882374/",
       "auto": true
     }
   ],
