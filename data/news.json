@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "items": [
+    {
+      "date": "2026-12-26",
+      "cat": "Paddock",
+      "title": "Que peuvent faire les écuries de F1 entre Noël et le Nouvel An ?",
+      "text": "Même pendant la trêve hivernale de la Formule 1, les usines des équipes tournent généralement à plein régime, entre la préparation des nouvelles monoplaces et le développement des moteurs.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/que-peuvent-faire-ecuries-entre-noel-et-nouvel-an/10884723/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-26",
+      "cat": "Paddock",
+      "title": "Piastri : \"C'est la première fois que je dois travailler autant pour changer\"",
+      "text": "Oscar Piastri estime que les F1 2026 ont imposé \"une remise à plat fondamentale\" du style de pilotage.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/oscar-piastri-premiere-fois-travailler-autant-changer/10884908/",
+      "auto": true
+    },
     {
       "date": "2026-12-25",
       "cat": "Paddock",
@@ -522,23 +540,6 @@
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/jacques-villeneuve-lewis-hamilton-pris-pouvoir-charles-leclerc-ferrari/10882509/",
       "auto": true
-    },
-    {
-      "date": "2026-12-15",
-      "cat": "Paddock",
-      "title": "Wolff : c'est en 2018 que j'ai commencé à croire que Kimi Antonelli pouvait devenir champion du monde",
-      "text": "En 2018, Kimi Antonelli était un pilote de karting âgé de 11 ans, mais Toto Wolff, directeur de l'écurie Mercedes, affirme qu'il croyait déjà que le jeune Italien pourrait devenir champion du monde de Formule 1.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/toto-wolff-2018-commence-croire-kimi-antonelli-champion-monde/10882950/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-14",
-      "cat": "Paddock",
-      "title": "Leclerc s'inquiète d'un calendrier toujours plus long",
-      "text": "Charles Leclerc met en garde contre l'allongement du calendrier, alors que de plus en plus de pays veulent accueillir un Grand Prix.",
-      "source": "Motorsport Week",
-      "url": "https://motorsportweek.com/2026/12/14/charles-leclerc-raises-concerns-over-expanding-f1-calendar"
     }
   ],
   "exclus": [
