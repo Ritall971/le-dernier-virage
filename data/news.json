@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "items": [
+    {
+      "date": "2026-12-27",
+      "cat": "Transferts",
+      "title": "Exclusif - Verstappen révèle à quel point il a été proche de quitter la F1",
+      "text": "Lorsque Max Verstappen a annoncé à Zandvoort qu'il prolongeait son contrat, il a aussitôt expliqué qu'il avait auparavant été plus proche de quitter la Formule 1 que de changer d'écurie.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/max-verstappen-revele-reflexion-quitter-f1-2026/10885134/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-27",
+      "cat": "Règlement",
+      "title": "Cet aspect du règlement F1 2026 qui a finalement déjoué les pronostics",
+      "text": "À l'approche de profonds changements du règlement technique, à la fois sur les châssis et les unités de puissance, deux grandes inquiétudes dominaient dans le paddock en 2026.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/aspect-reglement-2026-dejoue-pronostics/10885054/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-27",
+      "cat": "Paddock",
+      "title": "Irvine et la Ferrari de 1996 : \"Une sacrée horreur, et Schumacher a gagné avec !\"",
+      "text": "L'ancien pilote Eddie Irvine a désigné la Ferrari de la saison 1996 comme la pire monoplace de sa carrière en Formule 1, à une exception près, et estime que la capacité de son ancien coéquipier Michael Schumacher à…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/eddie-irvine-ferrari-1996-horreur-michael-schumacher/10884674/",
+      "auto": true
+    },
     {
       "date": "2026-12-26",
       "cat": "Paddock",
@@ -512,33 +539,6 @@
       "text": "Depuis que la présence mondiale de la Formule 1 a pris une ampleur considérable, ses principaux dirigeants sont confrontés à une question presque existentielle : peut-on vraiment parler d'un championnat du monde sans…",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/pourquoi-retour-f1-afrique-encore-loin-concretiser/10882508/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-16",
-      "cat": "Écuries",
-      "title": "Le PDG de Ferrari explique le départ de Fred Vasseur",
-      "text": "Il y a encore deux jours, Fred Vasseur devait participer mercredi au traditionnel déjeuner de Noël de Ferrari avec les médias, dans son rôle habituel de directeur de l'équipe de Formule 1.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/ferrari-pdg-explique-depart-fred-vasseur/10883333/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-15",
-      "cat": "Calendrier",
-      "title": "Williams choisit le 50e anniversaire de l'équipe pour lancer sa saison 2027",
-      "text": "Williams dévoilera la livrée de sa monoplace 2027 de Formule 1 lors d'un événement organisé à Londres le 8 février.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/williams-choisit-50e-anniversaire-equipe-lancer-saison-2027/10883039/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-15",
-      "cat": "Calendrier",
-      "title": "McLaren révèle la date de prise de fonction de Gianpiero Lambiase",
-      "text": "Gianpiero Lambiase prendra ses fonctions de directeur des opérations en piste chez McLaren en Formule 1 le 1er juillet 2027, à l'issue de sa période de préavis chez Red Bull.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mclaren-revele-date-prise-fonction-gianpiero-lambiase/10883040/",
       "auto": true
     }
   ],
