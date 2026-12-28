@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "date": "2026-12-28",
+      "cat": "Paddock",
+      "title": "Les trois éléments derrière le début de saison difficile de Red Bull en 2026",
+      "text": "Max Verstappen abordera la saison 2027 de Formule 1 dans la peau du favori des bookmakers pour un cinquième titre mondial.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-trois-elements-derriere-debut-saison-2026-difficile/10885209/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-28",
+      "cat": "Paddock",
+      "title": "Pierre Gasly explique ce qui a freiné Alpine en 2026",
+      "text": "\" C'est par ces mots que Pierre Gasly a fait son entrée dans le paddock, le dimanche du Grand Prix d'Abu Dhabi, début décembre.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/pierre-gasly-explique-ce-qui-a-freine-alpine-2026/10885210/",
+      "auto": true
+    },
     {
       "date": "2026-12-27",
       "cat": "Transferts",
@@ -521,24 +539,6 @@
       "text": "Lewis Hamilton a expliqué pourquoi il se sent \"deux ans et demi plus jeune\", alors que le risque de burnout augmente à mesure que les saisons de Formule 1 deviennent toujours plus exigeantes.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/lewis-hamilton-se-sent-deux-ans-et-demi-plus-jeune-quete-titre/10882577/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-16",
-      "cat": "Paddock",
-      "title": "Pourquoi le déficit de Ferrari en F1 ne se résume pas à la puissance",
-      "text": "Selon Lewis Hamilton, Ferrari aurait pu terminer la saison 2026 de Formule 1 avec un titre mondial si son groupe propulseur avait été plus performant, un avis partagé par plusieurs de ses rivales.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/pourquoi-deficit-ferrari-resume-pas-puissance/10883160/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-16",
-      "cat": "Écuries",
-      "title": "Wolff : 2027 devrait être \"beaucoup plus facile\" pour Russell maintenant qu'Antonelli est champion",
-      "text": "Le patron de Mercedes, Toto Wolff, a apporté son soutien sans réserve à George Russell pour surmonter une saison 2026 de Formule 1 éprouvante, estimant que ce sera \"beaucoup plus facile\" maintenant que Kimi Antonelli…",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/toto-wolff-f1-2027-devrait-beaucoup-plus-facile-george-russell-maintenant-kimi-antonelli-champion/10883134/",
       "auto": true
     }
   ],
