@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
+    {
+      "date": "2026-12-29",
+      "cat": "Paddock",
+      "title": "Bilan F1 2026 : Audi a fait une arrivée solide mais discrète",
+      "text": "Les débuts d'Audi en Formule 1 étaient attendus. Ils ont été honorables, sans être spectaculaires, au fil d'une saison 2026 passée d'un thème de nouvelle ère à celui d'une année de transition.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/bilan-f1-2026-audi-arrivee-solide-mais-discrete/10885175/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-29",
+      "cat": "Écuries",
+      "title": "Max Verstappen élu pilote de l'année par les patrons d'écurie",
+      "text": "Le titre mondial lui a largement échappé, mais pas les faveurs du paddock.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/top-10-pilotes-2026-selon-patrons-ecurie/10885428/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-29",
+      "cat": "Paddock",
+      "title": "Pérez a \"sous-estimé\" l'importance d'un bon environnement durant sa carrière",
+      "text": "\"Mieux vaut être seul que mal accompagné\".",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/sergio-perez-sous-estime-importance-environnement-carriere/10885318/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-29",
+      "cat": "Paddock",
+      "title": "Mick Schumacher : Aller en IndyCar était \"la meilleure décision\"",
+      "text": "Un an après son départ pour les États-Unis, Mick Schumacher dresse un bilan positif.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/indycar/news/mick-schumacher-indycar-meilleure-decision/10885340/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-29",
+      "cat": "Règlement",
+      "title": "Notre top 10 des pilotes de Formule 1 en 2026",
+      "text": "La saison 2026 de Formule 1 a été dominée par Mercedes, qui a parfaitement négocié le changement de règlement et décroché à São Paulo sa neuvième couronne chez les constructeurs",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/top-10-pilotes-formule-1-2026/10885080/",
+      "auto": true
+    },
     {
       "date": "2026-12-28",
       "cat": "Paddock",
@@ -494,51 +539,6 @@
       "text": "Le test de Max Verstappen dans une Mercedes Class 1 aux couleurs de Verstappen Racing a beaucoup fait parler.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/dtm/news/max-verstappen-roulage-portimao-dtm-f3-explications/10883750/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "cat": "Règlement",
-      "title": "Mercedes avait ciblé 2026 comme \"son année\" en pleine galère de l'effet de sol",
-      "text": "Toto Wolff a révélé que Mercedes avait désigné la saison 2026 de Formule 1 comme \"son année\" durant sa période sans titre sous la réglementation à effet de sol.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/mercedes-avait-cible-2026-son-annee/10883501/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-17",
-      "cat": "Paddock",
-      "title": "La saison 2027 d'Audi sera-t-elle vraiment sacrifiée ?",
-      "text": "La saison 2026 de Formule 1 a marqué l'arrivée, pour la première fois depuis 24 ans, de nouveaux motoristes.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/audi-saison-2027-sera-t-elle-sacrifiee/10883469/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-17",
-      "cat": "Écuries",
-      "title": "L'étrange Noël de la Scuderia Ferrari, sans Frédéric Vasseur",
-      "text": "Jusqu'à lundi matin, le traditionnel déjeuner de Noël de Ferrari, à Maranello, devait permettre de retrouver son directeur d'équipe, Frédéric Vasseur, et de l'interroger sur le bilan de la Scuderia en 2026.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/etrange-noel-scuderia-ferrari-sans-frederic-vasseur/10883431/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-17",
-      "cat": "Transferts",
-      "title": "Norris : Mercedes restera l'équipe à battre en 2027",
-      "text": "Lando Norris estime que Mercedes est bien placée pour prolonger sa dynamique victorieuse lors de la saison 2027, mais il garde \"une très grande confiance\" dans la capacité de McLaren à se battre avec l'écurie d'usine.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/lando-norris-mercedes-restera-equipe-a-battre-2027/10883397/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-17",
-      "cat": "Paddock",
-      "title": "Vasseur était impuissant face aux tensions Hamilton-Leclerc selon Villeneuve",
-      "text": "Jacques Villeneuve ne fait pas de Frédéric Vasseur le seul responsable des difficultés de Ferrari.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/vasseur-impuissant-tensions-hamilton-leclerc-chez-ferrari-selon-villeneuve/10883391/",
       "auto": true
     }
   ],
