@@ -1,6 +1,69 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "items": [
+    {
+      "date": "2026-12-30",
+      "cat": "Paddock",
+      "title": "Ben Sulayem songe à plafonner les salaires des pilotes de F1",
+      "text": "La Formule 1 devrait-elle limiter les salaires de ses pilotes ?",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/f1-ben-sulayem-plafonnement-salaires-pilotes/10885628/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "Paddock",
+      "title": "Bilan F1 2026 : Haas progresse malgré une saison agitée",
+      "text": "Selon la manière dont on analyse la saison 2026 de Haas en Formule 1, l'écurie peut donner l'image d'une dynamique positive ou, au contraire, d'une certaine déception sur le plan des performances.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/bilan-f1-2026-haas-progresse-malgre-saison-agitee/10885336/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "Règlement",
+      "title": "De la bourde de Bakou au rebond, Colapinto dresse son bilan 2026",
+      "text": "Entre autres à cause des débats incessants autour du nouveau règlement, la saison 2026 de Formule 1 a pris pour beaucoup des allures de montagnes russes.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/franco-colapinto-bourde-bakou-rebond-bilan-f1-2026/10885545/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "Calendrier",
+      "title": "Sepang dément toute discussion pour ouvrir la saison 2027 de F1",
+      "text": "Le circuit de Sepang a démenti toute discussion visant à accueillir la manche d'ouverture de la saison 2027 de Formule 1, ou à organiser les essais de pré-saison à la place de Bahreïn.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/sepang-dement-discussions-ouverture-saison-f1-2027/10885598/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "Calendrier",
+      "title": "Le gros coup de pression de Ben Sulayem sur les pilotes pour courir au Moyen-Orient",
+      "text": "Alors que des changements de dates commencent à être évoqués pour le calendrier 2027 de la Formule , avec notamment l'idée d'intervertir le Grand Prix d'Arabie saoudite, prévu à Djeddah le 21 mars, et le Grand Prix…",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/f1-ben-sulayem-pression-pilotes-qatar-abu-dhabi/10885586/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "Règlement",
+      "title": "Red Bull explique le mystérieux problème de Verstappen en 2026",
+      "text": "Au-delà des difficultés très commentées liées au règlement 2026, un autre sujet est revenu à plusieurs reprises chez Red Bull cette saison : la dégradation de la voiture.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/red-bull-mystere-degradation-rb22-verstappen-2026/10885546/",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "cat": "Paddock",
+      "title": "Les 50 ans de Williams mêleront fierté et culpabilité en 2027",
+      "text": "La saison 2027 marquera le 50e anniversaire de l'une des plus anciennes écuries de Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/50-ans-williams-meler-fierte-et-culpabilite/10885394/",
+      "auto": true
+    },
     {
       "date": "2026-12-29",
       "cat": "Paddock",
@@ -476,69 +539,6 @@
       "text": "General Motors a officiellement ouvert GM Performance Power Units (GMPPU), coentreprise créée avec TWG, actionnaire majoritaire de son écurie de Formule 1.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/cadillac-ouvre-usine-moteur-v8-2030/10883850/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-19",
-      "cat": "Paddock",
-      "title": "20 000 personnes acclament Antonelli à Imola pour fêter son titre mondial",
-      "text": "Douze tours, quelques burnouts, et le point d'orgue d'une année déjà entrée dans l'histoire du sport automobile et du sport italien.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/festivites-titre-mondial-kimi-antonelli-imola-2026/10883960/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-19",
-      "cat": "Écuries",
-      "title": "Wolff : Les opposants au règlement 2026 \"se sont faits plus discrets\"",
-      "text": "Le patron de Mercedes, Toto Wolff, estime que les sceptiques du règlement 2026 \"se sont faits plus discrets\" au fil de la saison, après avoir vu des courses animées.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/toto-wolff-opposants-reglement-2026-plus-discrets/10883676/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "cat": "Calendrier",
-      "title": "Après Vasseur, un cadre historique quitte aussi Ferrari",
-      "text": "Matteo Togninalli, responsable de longue date de l'ingénierie piste chez Ferrari, a quitté l'écurie.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/nouveau-depart-ferrari-apres-vasseur-togninalli/10883644/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "cat": "Paddock",
-      "title": "Hadjar : \"Tout ce qu'il y a eu avant la F1, je n'y ai pris aucun plaisir\"",
-      "text": "La plupart des pilotes de Formule 1 gardent une certaine nostalgie de leurs années de karting et de formules de promotion.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/isack-hadjar-aucun-plaisir-parcours-avant-f1/10882535/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "cat": "Transferts",
-      "title": "Jack Doohan décroche un baquet d'usine Toyota en Super GT",
-      "text": "L'ancien pilote de Formule 1 Jack Doohan disputera une saison complète avec Toyota dans le championnat japonais de Super GT.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/supergt/news/jack-doohan-baquet-super-gt-2027-contrat-usine-toyota/10883598/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "cat": "Paddock",
-      "title": "Le titre de Norris a apaisé ses doutes : \"Mes mauvais jours sont moins mauvais\"",
-      "text": "Lando Norris assure ne plus connaître les mêmes niveaux de doute depuis son titre mondial 2025.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/lando-norris-confiance-mauvais-jours-doute-titre-2025/10883400/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "cat": "Paddock",
-      "title": "Ferrari juge sa dernière évolution inutile et peut-être coûteuse pour 2027",
-      "text": "Ferrari a introduit cinq évolutions majeures au cours de la saison 2026 de Formule 1 : quatre sur le châssis, auxquelles s'ajoute le package de Monza, qui ne se limitait pas à une configuration à faible traînée…",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/ferrari-derniere-evolution-inutile-peut-etre-couteuse-pour-2027/10883610/",
       "auto": true
     }
   ],
