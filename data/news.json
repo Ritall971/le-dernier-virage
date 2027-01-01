@@ -29,6 +29,15 @@
       "auto": true
     },
     {
+      "date": "2027-01-01",
+      "cat": "Règlement",
+      "title": "La FIA promet une \"différence notable\" grâce aux ajustements moteur 2027",
+      "text": "Les changements apportés aux unités de puissance de Formule 1 pour 2027 se feront ressentir, à en croire les premiers retours des pilotes rapportés par Nikolas Tombazis, responsable Monoplace à la FIA.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/f1-2027-fia-difference-notable-ajustements-moteur/10885902/",
+      "auto": true
+    },
+    {
       "date": "2026-12-31",
       "cat": "Règlement",
       "title": "Moteurs F1 2026 : les grands écarts entre motoristes",
@@ -530,15 +539,6 @@
       "text": "Après avoir joué le titre mondial un an auparavant, Oscar Piastri a connu son premier véritable coup d'arrêt en 2026.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/miami-piastri-compris-changer-style-pilotage-2026/10884353/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-21",
-      "cat": "Écuries",
-      "title": "Andy Cowell quitte Aston Martin, un ex-ingénieur Honda arrive",
-      "text": "Aston Martin a recruté l'ancien ingénieur de Honda F1, David George, pour renforcer l'intégration de son unité de puissance, au moment où Andy Cowell, ancien directeur d'équipe, quitte la structure de Silverstone.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/andy-cowell-quitte-aston-martin-recrutement-ex-ingenieur-honda/10884216/",
       "auto": true
     }
   ],
