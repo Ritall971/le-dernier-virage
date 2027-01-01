@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "items": [
+    {
+      "date": "2027-01-01",
+      "cat": "Règlement",
+      "title": "Règlement F1 : ce qui change en 2027",
+      "text": "Après l'introduction d'une nouvelle génération de monoplaces pour la saison 2026, la FIA a apporté des ajustements au règlement pour 2027.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/reglement-f1-ce-qui-change-2027/10885898/",
+      "auto": true
+    },
+    {
+      "date": "2027-01-01",
+      "cat": "Paddock",
+      "title": "Bilan F1 2026 : Racing Bulls n'avait jamais fait aussi bien",
+      "text": "Après quatre sixièmes places depuis qu'elle existe, l'écurie Racing Bulls a franchi un nouveau cap en prenant pour la première fois la tête du milieu de grille en Formule 1.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/bilan-f1-2026-racing-bulls-meilleure-saison-histoire/10885623/",
+      "auto": true
+    },
+    {
+      "date": "2027-01-01",
+      "cat": "Paddock",
+      "title": "Verstappen explique pourquoi il risque de ne jamais piloter pour Ferrari",
+      "text": "com, l'issue a finalement été bien plus favorable, y compris pour la F1 dans son ensemble.",
+      "source": "Motorsport.com",
+      "url": "https://fr.motorsport.com/f1/news/max-verstappen-explique-pourquoi-risque-jamais-piloter-ferrari/10885833/",
+      "auto": true
+    },
     {
       "date": "2026-12-31",
       "cat": "Règlement",
@@ -512,33 +539,6 @@
       "text": "Aston Martin a recruté l'ancien ingénieur de Honda F1, David George, pour renforcer l'intégration de son unité de puissance, au moment où Andy Cowell, ancien directeur d'équipe, quitte la structure de Silverstone.",
       "source": "Motorsport.com",
       "url": "https://fr.motorsport.com/f1/news/andy-cowell-quitte-aston-martin-recrutement-ex-ingenieur-honda/10884216/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-21",
-      "cat": "Paddock",
-      "title": "Red Bull : les raisons d'un redressement saisissant en 2026",
-      "text": "Pour Pierre Waché, plusieurs facteurs expliquent la transformation de Red Bull, passée d'une faible avance sur le milieu de grille en début de saison de Formule 1 à la troisième place du championnat constructeurs.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/red-bull-raisons-redressement-saisissant-2026/10884146/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-21",
-      "cat": "Calendrier",
-      "title": "Essais hivernaux F1 2027 : les dates et toutes les infos",
-      "text": "C'est le traditionnel lever de rideau d'une nouvelle saison : les essais hivernaux 2027 de Formule 1 permettront aux nouvelles monoplaces de rouler ensemble pour la première fois.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/essais-hivernaux-f1-2027-dates-infos/10884061/",
-      "auto": true
-    },
-    {
-      "date": "2026-12-21",
-      "cat": "Écuries",
-      "title": "Le patron de Ferrari a trois axes de progression pour 2027",
-      "text": "Le directeur général de Ferrari, Benedetto Vigna, qui assure désormais l'intérim à la tête de l'écurie depuis la démission de Frédéric Vasseur lundi dernier, a fixé le cap que devra suivre la Scuderia en 2027.",
-      "source": "Motorsport.com",
-      "url": "https://fr.motorsport.com/f1/news/trois-axes-progression-ferrari-2027/10884014/",
       "auto": true
     }
   ],
